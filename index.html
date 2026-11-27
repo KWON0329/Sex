@@ -670,7 +670,7 @@ async function submitLock(){
     await setAuth(v);
     seedInitial();
     openApp();
-    toast("잠금 설정 완료 · 기본 목록 10개를 불러왔어");
+    toast("잠금 설정 완료");
   } else {
     if (!v) { err.textContent = "비밀번호를 입력해줘."; return; }
     if (await checkAuth(v)) { bumpTry(true); openApp(); }
@@ -683,18 +683,9 @@ function openApp(){
 }
 
 /* ---------------- 초기 시드 (최초 1회만) ---------------- */
-const SEED = [
-  { name:"살색 딜도 48mm",   type:"딜도", color:"살색",   insert:48, max:48, length:120 },
-  { name:"투명 딜도 27mm",   type:"딜도", color:"투명색", insert:27, max:27, length:120 },
-  { name:"투명 딜도 37mm",   type:"딜도", color:"투명색", insert:37, max:37, length:150 },
-  { name:"검정 플러그 25mm", type:"플러그", color:"검은색", insert:25, max:57, length:190 },
-  { name:"파랑 플러그 23mm", type:"플러그", color:"파란색", insert:23, max:30, length:72 },
-  { name:"검정 플러그 34mm", type:"플러그", color:"검은색", insert:34, max:44, length:104 },
-  { name:"살색 플러그 50mm", type:"플러그", color:"살색",   insert:null, max:50, length:150 },
-  { name:"검정 플러그 35mm", type:"플러그", color:"검은색", insert:null, max:35, length:66 },
-  { name:"플러그 42mm",      type:"플러그", color:"",      insert:null, max:42, length:80 },
-  { name:"검정 플러그 33mm", type:"플러그", color:"검은색", insert:null, max:33, length:110 }
-];
+/* 공개 저장소에는 개인 목록을 넣지 않는다. 비어 있으면 첫 화면이 빈 상태로 시작하고,
+   사용자가 설정 → 백업 불러오기로 자기 JSON을 한 번 불러오면 채워진다. */
+const SEED = [];
 function seedInitial(){
   try {
     if (localStorage.getItem("pc.seeded") === "1") return;
@@ -843,7 +834,7 @@ function renderCollection(){
     '<span class="dim" style="margin-left:auto;align-self:center;font-size:11.5px;white-space:nowrap">'+list.length+' / '+total+'</span>' +
   '</div>';
   if (!total) {
-    html += '<div class="empty" style="margin-top:14px"><strong>아직 등록된 토이가 없어</strong>오른쪽 아래 <b style="color:#B9C1FF">+</b> 버튼으로 첫 번째 토이를 추가해봐.<br>사진·치수·후기를 넣으면 카드로 정리되고,<br>진행도와 챌린지가 자동으로 계산돼.</div>';
+    html += '<div class="empty" style="margin-top:14px"><strong>아직 등록된 토이가 없어</strong>오른쪽 아래 <b style="color:#B9C1FF">+</b> 버튼으로 첫 번째 토이를 추가해봐.<br>사진·치수·후기를 넣으면 카드로 정리되고,<br>진행도와 챌린지가 자동으로 계산돼.<br><span style="color:#6E7686;font-size:12px">백업 JSON이 있으면 <b style="color:#9AA4B8">설정 → 백업 불러오기</b>로 한 번에 채울 수 있어.</span></div>';
   } else if (!list.length) {
     html += '<div class="empty" style="margin-top:14px"><strong>조건에 맞는 토이가 없어</strong>필터를 바꾸거나 검색어를 지워봐.</div>';
   } else {
