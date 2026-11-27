@@ -1699,7 +1699,7 @@ function openSessionSheet(){
   sessLube = "워터"; sessCond = "편함";
   const opts = state.toys.map(t => '<option value="' + t.id + '"' + (t.id === sessToy ? " selected" : "") + '>' + esc(t.name) + '</option>').join("");
   openSheet(
-    '<h3>세션 저장</h3><div class="lead">' + fmtDur(sessSeconds) + ' 측정했어. 사용 조건을 골라서 남겨.</div>' +
+    '<h3>세션 저장</h3><div class="lead">' + fmtDur(sessSeconds) + ' 측정했어. 사용 조건을 골라서 남겨.<br><span style="color:#5E6678">저장하면 그 기구의 사용 횟수 +1 · 마지막 사용일 오늘 · 세척 미완료로 바뀌어.</span></div>' +
     '<div class="field"><label>사용 기구</label><select id="sessToy">' + (state.toys.length ? opts : '<option value="">등록된 기구 없음</option>') + '</select></div>' +
     '<div class="field"><label>루브</label><div class="chips wrap">' + LUBES.map(x => '<button class="chip sm ' + (x === sessLube ? "on" : "") + '" data-act="sess-lube" data-val="' + x + '">' + x + '</button>').join("") + '</div></div>' +
     '<div class="field"><label>오늘 컨디션</label><div class="chips wrap">' + CONDS.map(x => '<button class="chip sm ' + (x === sessCond ? "on" : "") + '" data-act="sess-cond" data-val="' + x + '">' + x + '</button>').join("") + '</div></div>' +
