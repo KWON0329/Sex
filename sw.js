@@ -1,5 +1,5 @@
 /* personal-collection · offline shell */
-const CACHE = "pc-shell-v1";
+const CACHE = "pc-shell-v2";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
