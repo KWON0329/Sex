@@ -1,0 +1,14 @@
+{
+  "name": "컬렉션",
+  "short_name": "컬렉션",
+  "description": "개인용 컬렉션 · 사이즈 진행도 · 매일 챌린지 트래커 (기기 브라우저 로컬 저장)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F1115",
+  "theme_color": "#0F1115",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
