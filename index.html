@@ -396,9 +396,9 @@ body.locked{overflow:hidden}
   background:radial-gradient(72% 58% at 50% 46%,#2B0E15 0%,#150C10 56%,#0A0708 100%);
   box-shadow:0 26px 60px -42px rgba(244,42,68,.95),0 0 0 1px rgba(255,150,162,.06) inset;
 }
-.simstage canvas{display:block;width:100%;aspect-ratio:1/1}
+.simstage canvas{display:block;width:100%;aspect-ratio:1/0.86}
 .simstage .simcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:0 16px}
-.simstage .simcenter .v{font-size:33px;font-weight:750;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(8,7,9,.95),0 0 10px rgba(8,7,9,.9),0 0 30px rgba(244,42,68,.55)}
+.simstage .simcenter .v{font-size:30px;font-weight:750;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(8,7,9,.95),0 0 10px rgba(8,7,9,.9),0 0 30px rgba(244,42,68,.55)}
 .simstage .simcenter .u{font-size:10px;color:rgba(220,200,204,.72);letter-spacing:.18em;margin-top:5px}
 .simstage .simcenter .d{font-size:11px;color:#FFB3BF;margin-top:9px;max-width:172px;line-height:1.45;min-height:15px;text-shadow:0 0 10px rgba(8,7,9,.95),0 0 4px rgba(8,7,9,.9)}
 .simscale{position:absolute;left:13px;bottom:11px;display:flex;align-items:center;gap:6px;font-size:10px;color:rgba(210,216,226,.6);font-variant-numeric:tabular-nums}
@@ -1836,7 +1836,8 @@ function simUpdate(p, done){
   }
   const tg = $("#simToggle");
   if (tg) {
-    tg.textContent = SIM.running ? "일시정지" : (SIM.elapsed > 300 ? "이어서" : "확장 시작");
+    const fin = SIM.done || (tgt && SIM.cur >= tgt - 0.05);
+    tg.textContent = SIM.running ? "일시정지" : (fin ? "다시 시작" : (SIM.elapsed > 300 ? "이어서" : "확장 시작"));
     tg.classList.toggle("primary", !SIM.running);
   }
 }
