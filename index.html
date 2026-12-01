@@ -389,6 +389,78 @@ body.locked{overflow:hidden}
 .qty .v{min-width:22px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:13.5px}
 .qty .v.low{color:#FDA4AF}
 
+/* ---------- simulator · sequence ---------- */
+.chip[disabled]{opacity:.38;pointer-events:none}
+.simstage{
+  position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(244,42,68,.34);
+  background:radial-gradient(72% 58% at 50% 46%,#2B0E15 0%,#150C10 56%,#0A0708 100%);
+  box-shadow:0 26px 60px -42px rgba(244,42,68,.95),0 0 0 1px rgba(255,150,162,.06) inset;
+}
+.simstage canvas{display:block;width:100%;aspect-ratio:1/1}
+.simstage .simcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:0 16px}
+.simstage .simcenter .v{font-size:33px;font-weight:750;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(8,7,9,.95),0 0 10px rgba(8,7,9,.9),0 0 30px rgba(244,42,68,.55)}
+.simstage .simcenter .u{font-size:10px;color:rgba(220,200,204,.72);letter-spacing:.18em;margin-top:5px}
+.simstage .simcenter .d{font-size:11px;color:#FFB3BF;margin-top:9px;max-width:172px;line-height:1.45;min-height:15px;text-shadow:0 0 10px rgba(8,7,9,.95),0 0 4px rgba(8,7,9,.9)}
+.simscale{position:absolute;left:13px;bottom:11px;display:flex;align-items:center;gap:6px;font-size:10px;color:rgba(210,216,226,.6);font-variant-numeric:tabular-nums}
+.simscale i{display:block;height:7px;width:38px;border-left:1.5px solid rgba(210,216,226,.75);border-right:1.5px solid rgba(210,216,226,.75);border-bottom:1.5px solid rgba(210,216,226,.75)}
+.simline{font-size:13px;line-height:1.6;text-align:center;color:#FFC6CE;min-height:42px;margin-top:12px;font-weight:600;letter-spacing:-.01em;padding:0 6px;display:flex;align-items:center;justify-content:center}
+.simmeta{display:flex;gap:6px;justify-content:center;margin-top:2px;flex-wrap:wrap}
+.simacts{display:flex;gap:8px;margin-top:12px}
+.simacts .btn{flex:1;padding:12px 8px;font-size:13.5px}
+.simacts .btn.icon{flex:0 0 auto;padding:12px 13px;font-size:16px}
+.entrycard{display:flex;gap:13px;align-items:center;padding:13px;border-radius:var(--r);border:1px solid rgba(244,42,68,.32);background:linear-gradient(150deg,rgba(244,42,68,.15),rgba(244,42,68,.03));width:100%;text-align:left}
+.entrycard:active{transform:scale(.995)}
+.entrycard .mini-ring{width:60px;height:60px;flex:0 0 auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(244,42,68,.5);background:radial-gradient(circle,rgba(244,42,68,.30),rgba(244,42,68,0) 72%);font-size:15px;font-weight:750;color:#FFC6CE;font-variant-numeric:tabular-nums;box-shadow:0 0 24px -6px rgba(244,42,68,.9);line-height:1}
+.entrycard .mini-ring small{font-size:8px;font-weight:600;color:rgba(255,198,206,.7);margin-top:3px;letter-spacing:.08em}
+.entrycard .tx{flex:1;min-width:0}
+.entrycard .tx b{display:block;font-size:14px;font-weight:680}
+.entrycard .tx span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.entrycard .go{color:#FFB3BF;font-size:16px;flex:0 0 auto}
+.seqhero{padding:15px;border-radius:18px;border:1px solid rgba(244,42,68,.32);background:linear-gradient(160deg,#210F14,#120D10 66%);position:relative;overflow:hidden;box-shadow:0 20px 44px -40px rgba(244,42,68,.9)}
+.seqhero:after{content:"";position:absolute;right:-46px;top:-56px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(244,42,68,.22),transparent 70%);pointer-events:none}
+.seqhero .top{display:flex;align-items:flex-end;gap:8px;position:relative}
+.seqhero .pct{font-size:35px;font-weight:750;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(244,42,68,.45)}
+.seqhero .pct small{font-size:14px;font-weight:600;color:var(--muted);margin-left:1px}
+.seqhero .tgt{margin-left:auto;text-align:right;font-size:11px;color:var(--dim);line-height:1.5}
+.seqhero .tgt b{color:#FFC6CE;font-size:12.5px;font-variant-numeric:tabular-nums}
+.seqguide{margin-top:12px;padding:11px 12px;border-radius:12px;background:rgba(244,42,68,.09);border:1px solid rgba(244,42,68,.24);font-size:12.5px;line-height:1.6;color:#FFE1E5}
+.seqguide b{color:#fff;font-weight:700}
+.seqdays{display:flex;gap:5px;margin-top:12px}
+.seqdays .d{flex:1;text-align:center;font-size:9px;color:var(--dim)}
+.seqdays .d i{display:block;height:5px;border-radius:99px;background:#2B171C;margin-bottom:5px}
+.seqdays .d.on i{background:linear-gradient(90deg,#F42A44,#FF8090);box-shadow:0 0 10px rgba(244,42,68,.55)}
+.seqdays .d.today i{outline:1px solid rgba(255,179,191,.75);outline-offset:1px}
+.seqdays .d.on{color:#FFC6CE;font-weight:600}
+.simrow{display:flex;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:12px;align-items:center}
+.simrow:first-child{border-top:0}
+.simrow .v{font-variant-numeric:tabular-nums;font-weight:700;color:#FFC6CE;min-width:52px}
+.simrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.simrow .dd{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seqmini .bar{margin-top:10px}
+
+/* ---------- pose guide ---------- */
+.posegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.posecard{position:relative;border:1px solid var(--line);border-radius:15px;background:linear-gradient(160deg,#1B0F13,#120C0F 70%);padding:8px;overflow:hidden;text-align:left}
+.posecard:active{transform:scale(.99)}
+.posecard .art{aspect-ratio:10/7;border-radius:10px;background:radial-gradient(70% 60% at 50% 45%,#241016,#100A0D 72%);filter:drop-shadow(0 0 6px rgba(244,42,68,.40))}
+.posecard .art svg{display:block}
+.posecard b{display:block;font-size:11.5px;font-weight:650;line-height:1.35;margin-top:7px;word-break:keep-all;color:var(--txt)}
+.posecard span.ang{display:block;font-size:10px;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
+.posecard .cam{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:7px;background:rgba(8,7,9,.74);border:1px solid var(--line2);display:grid;place-items:center;color:#FFB3BF;overflow:hidden}
+.posecard .cam img{width:100%;height:100%;object-fit:cover}
+.poseart-big{aspect-ratio:10/7;border-radius:14px;border:1px solid rgba(244,42,68,.28);background:radial-gradient(70% 60% at 50% 45%,#241016,#100A0D 72%);filter:drop-shadow(0 0 9px rgba(244,42,68,.38))}
+.poseart-big svg{display:block}
+.recrow{display:flex;gap:11px;align-items:center;padding:11px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.recrow:first-of-type{border-top:0}
+.recrow .rk{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(244,42,68,.16);border:1px solid rgba(244,42,68,.4);color:#FFC6CE;flex:0 0 auto}
+.recrow .rt{flex:1;min-width:0}
+.recrow .rt b{display:block;font-size:13px;font-weight:650;line-height:1.35;word-break:keep-all}
+.recrow .rt span{display:block;font-size:11px;color:var(--dim);margin-top:3px;line-height:1.45}
+.recrow .go{color:var(--dim);flex:0 0 auto}
+.poseslot{position:relative;border-radius:13px;border:1px dashed rgba(244,42,68,.4);background:#160F12;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;color:var(--dim);font-size:11.5px;padding:10px}
+.poseslot img{width:100%;height:100%;object-fit:cover}
+.posepill{display:inline-flex;gap:5px;align-items:center;font-size:10.5px;padding:3px 8px;border-radius:7px;background:rgba(244,42,68,.10);border:1px solid rgba(244,42,68,.3);color:#FFB3BF}
+
 /* ---------- toast ---------- */
 #toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translate(-50%,14px);z-index:120;
   background:rgba(26,17,20,.97);color:var(--txt);font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;
@@ -464,6 +536,7 @@ body.locked{overflow:hidden}
 <div id="toast"></div>
 <input type="file" id="importFile" accept="application/json,.json" class="hidden">
 <input type="file" id="photoFile" accept="image/*" class="hidden">
+<input type="file" id="poseFile" accept="image/*" class="hidden">
 
 <script>
 "use strict";
@@ -504,7 +577,7 @@ const STOCK_KINDS = ["루브","콘돔","기타"];
 const LUBE_STOCK_TYPES = ["워터","실리콘","하이브리드"];
 
 /* ---------------- state ---------------- */
-let state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [] };
+let state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [] };
 let tab = "collection";
 let sub = "collection";   // collection | wish | stock
 let filterType = "전체";
@@ -592,7 +665,9 @@ function save(){
       settings: state.settings,
       sessions: state.sessions || [],
       wishlist: state.wishlist || [],
-      stock: state.stock || []
+      stock: state.stock || [],
+      seq: state.seq || null,
+      simRuns: state.simRuns || []
     }));
   } catch (e) { toast("저장 공간이 부족해 (사진을 줄여줘)"); }
 }
@@ -648,8 +723,34 @@ function normStock(s){
     updatedAt: s.updatedAt || null
   };
 }
+/* v1.2 — 예고 시퀀스·시뮬 기록 (없는 백업도 그대로 읽음) */
+const SEQ_STEPS = [0.25, 0.5, 1];
+function normSeq(s){
+  s = s || {};
+  const step = SEQ_STEPS.includes(num(s.step)) ? num(s.step) : 0.5;
+  return {
+    base: num(s.base) > 0 ? num(s.base) : null,
+    step: step,
+    days: Array.isArray(s.days) ? Array.from(new Set(s.days.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(String(x))))).sort().slice(-400) : [],
+    updatedAt: s.updatedAt || null
+  };
+}
+function normSimRun(r){
+  r = r || {};
+  return {
+    id: r.id || uid(),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? r.date : todayStr(),
+    at: String(r.at || "").slice(0, 5),
+    name: String(r.name || "").slice(0, 40),
+    mode: r.mode === "max" ? "max" : "insert",
+    from: Math.max(0, +num(r.from).toFixed(1)),
+    mm: Math.max(0, +num(r.mm).toFixed(1)),
+    target: Math.max(0, +num(r.target).toFixed(1)),
+    seconds: Math.max(0, Math.round(num(r.seconds)))
+  };
+}
 function normState(d){
-  const out = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [] };
+  const out = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [] };
   if (!d || typeof d !== "object") return out;
   out.toys = Array.isArray(d.toys) ? d.toys.map(normToy) : [];
   out.target = d.target == null ? null : num(d.target) || null;
@@ -659,6 +760,8 @@ function normState(d){
   out.sessions = Array.isArray(d.sessions) ? d.sessions.map(normSession).slice(0, 200) : [];
   out.wishlist = Array.isArray(d.wishlist) ? d.wishlist.map(normWish) : [];
   out.stock = Array.isArray(d.stock) ? d.stock.map(normStock) : [];
+  out.seq = normSeq(d.seq);
+  out.simRuns = Array.isArray(d.simRuns) ? d.simRuns.map(normSimRun).slice(0, 80) : [];
   return out;
 }
 function load(){
@@ -866,6 +969,8 @@ function ownedMax(){
 function targetMm(){
   if (state.target && num(state.target) > 0) return num(state.target);
   const cur = currentMaxUsed();
+  const c = (state.wishlist || []).map(w => wishIns(w)).filter(v => v > cur + 0.1).sort((a, b) => a - b);
+  if (c.length) return c[0];
   const next = MILESTONES.find(m => m > cur);
   return next || Math.ceil((cur + 5) / 5) * 5;
 }
@@ -1230,6 +1335,7 @@ function toyCard(t){
     (t.review ? '<div class="review">'+esc(t.review)+'</div>' : '') +
     '<div class="acts">' +
       '<button class="mini hot" data-act="use" data-id="'+t.id+'">사용 +1</button>' +
+      ((num(t.insert) || num(t.max)) ? '<button class="mini" data-act="sim" data-id="'+t.id+'">시뮬</button>' : '') +
       '<button class="mini '+(t.washed?"ok":"")+'" data-act="wash" data-id="'+t.id+'">'+(t.washed?"세척 완료":"미세척")+'</button>' +
       '<button class="mini '+(t.disinfectedAt && t.disinfectedAt === todayStr() ? "ok" : "")+'" data-act="disinfect" data-id="'+t.id+'">'+(t.disinfectedAt && t.disinfectedAt === todayStr() ? "소독됨" : "소독")+'</button>' +
       starRow(t) +
@@ -1304,6 +1410,7 @@ function wishCard(w){
     '<div class="row" style="margin-top:11px;gap:7px">' +
       '<button class="mini" data-act="edit-wish" data-id="' + w.id + '">수정</button>' +
       '<button class="mini ok" data-act="wish-to-toy" data-id="' + w.id + '">컬렉션에 추가</button>' +
+      (ins > currentMaxUsed() ? '<button class="mini hot" data-act="seq-target" data-id="' + w.id + '">다음 목표로</button>' : '') +
     '</div></div>';
 }
 function renderWishlist(){
@@ -1366,6 +1473,10 @@ function renderProgress(){
     html += '<div class="dim" style="font-size:11.5px;margin-top:8px;padding-left:4px;line-height:1.6">삽입지름 미입력 '+noInsert+'개는 진행도 집계에서 빠져 (카드·챌린지엔 그대로 포함'+(usedNoInsert?' · 사용 기록 '+usedNoInsert+'건은 지름을 넣으면 반영돼':'')+')</div>';
   }
 
+  // 시뮬레이터 · 예고 시퀀스
+  html += simEntryHTML();
+  html += seqSectionHTML();
+
   // 마일스톤
   html += '<div class="sect"><div class="sect-head"><h2>마일스톤</h2><span class="note">삽입지름 기준</span></div><div class="card" style="padding:2px 14px">';
   html += '<div class="mslist">';
@@ -1416,13 +1527,13 @@ function renderProgress(){
   html += '</div>';
 
   // 목표 지름 설정
-  html += '<div class="sect"><div class="sect-head"><h2>목표 지름</h2><span class="note">'+(state.target?"직접 설정":"자동 (다음 마일스톤)")+'</span></div>' +
+  html += '<div class="sect"><div class="sect-head"><h2>목표 지름</h2><span class="note">'+(state.target?"직접 설정":(seqTargetInfo().from==="wish"?"자동 (위시 다음)":"자동 (다음 마일스톤)"))+'</span></div>' +
     '<div class="card" style="padding:14px"><div class="goalbox">' +
       '<input id="targetInput" type="number" inputmode="decimal" step="0.5" min="1" max="200" value="'+(state.target||targetMm())+'" aria-label="목표 지름(mm)">' +
       '<span class="muted" style="font-size:13px">mm</span>' +
       '<button class="btn" data-act="save-target" style="padding:10px 14px">저장</button>' +
       (state.target ? '<button class="btn ghost" data-act="clear-target" style="padding:10px 12px">자동</button>' : '') +
-    '</div><div class="dim" style="font-size:11.5px;margin-top:8px">비워두면 삽입지름 마일스톤(20·25·30·35·40·45·50mm) 중 다음 단계를 목표로 잡아.</div></div></div>';
+    '</div><div class="dim" style="font-size:11.5px;margin-top:8px">이 목표가 위 예고 시퀀스의 목표와 같아. 비워두면 위시 다음 사이즈 → 삽입지름 마일스톤(20·25·30·35·40·45·50mm) 순서로 자동 추천해.</div></div></div>';
 
   html += '<div class="foot">현재 지름은 사용 기록이 있는 토이 중 최고 삽입지름이야</div>';
   return html;
@@ -1430,6 +1541,11 @@ function renderProgress(){
 
 /* ---------------- challenge ---------------- */
 function renderChallenge(){
+  const seg = '<div class="seg" style="margin:0 0 12px">' +
+    '<button class="' + (chView === "today" ? "on" : "") + '" data-act="ch-view" data-val="today">오늘 챌린지</button>' +
+    '<button class="' + (chView === "pose" ? "on" : "") + '" data-act="ch-view" data-val="pose">자세 가이드<span class="n">10</span></button>' +
+  '</div>';
+  if (chView === "pose") return seg + renderPoses();
   const pool = challengePool();
   if (!pickId && state.todayPick && state.todayPick.date === todayStr()) pickId = state.todayPick.id;
   const st = streakOf(state.challenges);
@@ -1437,7 +1553,7 @@ function renderChallenge(){
   const done = doneToday();
   const picked = pickId ? state.toys.find(t => t.id === pickId) : null;
 
-  let html = '<div class="chips" style="margin-top:4px">' +
+  let html = seg + '<div class="chips" style="margin-top:4px">' +
     ["전체"].concat(DIFFS).map(x => '<button class="chip '+(filterDiff===x?"on":"")+'" data-act="fdiff" data-val="'+x+'">'+x+'</button>').join("") +
     '<span class="dim" style="margin-left:auto;align-self:center;font-size:11.5px;white-space:nowrap">'+pool.length+'개</span>' +
   '</div>';
@@ -1460,9 +1576,15 @@ function renderChallenge(){
     '<button class="btn primary" style="flex:1" data-act="roll"'+(pool.length?"":" disabled")+'>'+(picked?"다시 뽑기":"오늘의 토이 뽑기")+'</button>' +
   '</div>';
   const canComplete = picked && !done;
-  html += '<button class="btn wide '+(done?"":"")+'" data-act="complete"'+(canComplete?"":" disabled")+' style="margin-top:8px;'+(done?'background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:#6EE7B7':'')+'">' +
-    (done ? "오늘 챌린지 완료됨" : (picked ? "오늘 챌린지 완료" : "토이를 먼저 뽑아줘")) + '</button>';
+  html += '<div class="row" style="margin-top:8px;gap:8px">' +
+    '<button class="btn '+(canComplete?"primary":"")+'" data-act="complete"'+(canComplete?"":" disabled")+' style="flex:1;'+(done?'background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:#6EE7B7':'')+'">' +
+      (done ? "오늘 챌린지 완료됨" : (picked ? "오늘 챌린지 완료" : "토이를 먼저 뽑아줘")) + '</button>' +
+    (picked ? '<button class="btn" data-act="pose-for" data-id="' + picked.id + '" style="flex:0 0 auto;padding:12px 12px;font-size:12.5px">자세</button>' : '') +
+  '</div>';
   html += '</div>';
+
+  // 오늘의 예고 (시퀀스)
+  html += seqMiniHTML();
 
   // 세션 스톱워치
   html += swHTML();
@@ -1499,6 +1621,772 @@ function renderChallenge(){
   return html;
 }
 
+/* ============================================================
+   v1.2 — 삽입 판타지 시뮬레이터 · 다음 사이즈 예고 시퀀스
+   ============================================================ */
+
+/* ---- 캔버스 공통 ---- */
+function fitCanvas(cv){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = cv.getBoundingClientRect();
+  const W = Math.max(140, Math.round(rect.width || 300));
+  const H = Math.max(140, Math.round(rect.height || W));
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W, H };
+}
+function ringLabel(ctx, cx, cy, r, text, color){
+  const a = -Math.PI / 4;
+  const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+  ctx.font = "600 10px Pretendard, system-ui, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.lineWidth = 3.4; ctx.strokeStyle = "rgba(8,7,9,.9)"; ctx.strokeText(text, x, y);
+  ctx.fillStyle = color; ctx.fillText(text, x, y);
+}
+/* 네온 링 한 장 — 96dpi 실측 비율(1mm=3.78px)로 그리되 화면에 안 들어가면 줄여서 맞춤. 쓰인 px/mm를 돌려줌 */
+function drawRing(cv, o){
+  const { ctx, W, H } = fitCanvas(cv);
+  ctx.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2;
+  const ref = Math.max(0, num(o.ref)), tgt = Math.max(0, num(o.tgt)), dia = Math.max(0, num(o.dia));
+  const spanMm = Math.max(tgt, ref, dia, 20) * 1.16;
+  const fitPpm = (Math.min(W, H) / 2 - 6) / (spanMm / 2);
+  const ppm = Math.min(3.7795, fitPpm);
+  const R = mm => (mm / 2) * ppm;
+  for (let m = 10; m <= spanMm; m += 10) {
+    ctx.beginPath(); ctx.arc(cx, cy, R(m), 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(244,42,68,.10)"; ctx.lineWidth = 1; ctx.stroke();
+  }
+  if (ref > 0) {
+    ctx.beginPath(); ctx.arc(cx, cy, R(ref), 0, Math.PI * 2);
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = "rgba(210,216,226,.5)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.setLineDash([]);
+    ringLabel(ctx, cx, cy, R(ref), ref + "mm 기록", "rgba(210,216,226,.72)");
+  }
+  if (tgt > 0 && Math.abs(tgt - ref) > 0.2) {
+    ctx.beginPath(); ctx.arc(cx, cy, R(tgt), 0, Math.PI * 2);
+    ctx.setLineDash([2, 6]); ctx.strokeStyle = "rgba(244,42,68,.42)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.setLineDash([]);
+    ringLabel(ctx, cx, cy, R(tgt), tgt + "mm 목표", "rgba(255,179,191,.78)");
+  }
+  const r = Math.max(3, R(dia));
+  const g = ctx.createRadialGradient(cx, cy, r * 0.15, cx, cy, r);
+  g.addColorStop(0, "rgba(244,42,68,0)");
+  g.addColorStop(0.70, "rgba(244,42,68,.10)");
+  g.addColorStop(1, "rgba(255,90,110,.34)");
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+  ctx.save();
+  ctx.shadowColor = "rgba(244,42,68,.95)";
+  ctx.shadowBlur = 14 + 20 * (o.pulse || 0);
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = "#FF4A62";
+  ctx.lineWidth = 2.6 + 1.8 * (o.pulse || 0);
+  ctx.stroke();
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, Math.max(2, r - 7), 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(255,150,162,.30)"; ctx.lineWidth = 1; ctx.stroke();
+  const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(10, r * 0.55));
+  cg.addColorStop(0, "rgba(255,120,138,.14)");
+  cg.addColorStop(1, "rgba(255,120,138,0)");
+  ctx.beginPath(); ctx.arc(cx, cy, Math.max(10, r * 0.55), 0, Math.PI * 2); ctx.fillStyle = cg; ctx.fill();
+  return ppm;
+}
+
+/* ---- A. 삽입 판타지 시뮬레이터 ---- */
+const SIM = { src: "", mode: "insert", dur: 60, manual: 0, from: 0, cur: 0, running: false, done: false, raf: 0, t0: 0, elapsed: 0 };
+function simToys(){ return state.toys.filter(t => num(t.insert) > 0 || num(t.max) > 0); }
+function simWishes(){ return (state.wishlist || []).filter(w => wishIns(w) > 0); }
+function simSource(key){
+  const parts = String(key || "").split(":");
+  const kind = parts[0], id = parts.slice(1).join(":");
+  if (kind === "toy") { const t = state.toys.find(x => x.id === id); return t ? { key: key, name: t.name, insert: num(t.insert), max: num(t.max) } : null; }
+  if (kind === "wish") { const w = (state.wishlist || []).find(x => x.id === id); return w ? { key: key, name: w.name, insert: wishIns(w), max: num(w.max) } : null; }
+  return null;
+}
+function simDefaultKey(){
+  const toys = simToys();
+  if (toys.length) { const b = toys.slice().sort((a, b) => num(b.insert) - num(a.insert))[0]; return "toy:" + b.id; }
+  const ws = simWishes();
+  if (ws.length) return "wish:" + ws[0].id;
+  return "manual";
+}
+function simValue(){
+  if (SIM.src === "manual") return num(SIM.manual);
+  const s = simSource(SIM.src);
+  if (!s) return 0;
+  return SIM.mode === "max" ? (s.max || s.insert) : (s.insert || s.max);
+}
+function simName(){
+  if (SIM.src === "manual") return "직접 " + simValue() + "mm";
+  const s = simSource(SIM.src);
+  return s ? s.name : "—";
+}
+function simStartDia(v){
+  const r = currentMaxUsed();
+  if (r > 0 && r <= v + 0.01) return r;
+  const own = state.toys.filter(t => num(t.insert) > 0).map(t => num(t.insert)).sort((a, b) => a - b);
+  if (own.length) return Math.min(own[0], v || own[0]);
+  return v ? Math.max(8, +(v * 0.6).toFixed(1)) : 20;
+}
+function simFmt(v){ return (Math.round(num(v) * 10) / 10).toFixed(1); }
+function simDeltaText(dia, ref){
+  if (!ref) return "아직 기록이 없어 — 첫 사이즈를 상상해봐";
+  const d = +(dia - ref).toFixed(1);
+  if (d <= 0.05) return "이미 익숙한 사이즈 구간";
+  return "현재 최고 기록보다 +" + d + "mm 더 벌어짐";
+}
+function simLineText(p, dia, ref, done){
+  if (done) return "최대 지름 도달 — 한계 돌파";
+  const q = clamp(p, 0, 1);
+  if (q < 0.06) return "천천히 받아들이는 구간 — 숨을 낮춰";
+  if (q < 0.30) return "아직 여유 — 벌어지는 감각을 그대로 따라가";
+  if (q < 0.55) return "지금 " + simFmt(dia) + "mm — 기록보다 +" + Math.max(0, +(dia - ref).toFixed(1)) + "mm";
+  if (q < 0.80) return "끝까지 채워지는 중 — 버티는 소리";
+  if (q < 0.97) return "한계선 바로 앞 — 여기서 한 번 더";
+  return "최대 지름 도달 — 한계 돌파";
+}
+function simPauseLine(dia, ref){
+  const d = +(dia - ref).toFixed(1);
+  if (!ref) return "여기서 멈췄어 — " + simFmt(dia) + "mm를 기억해둬";
+  if (d <= 0.05) return "이 정도는 이미 익숙해졌어. 여기서 다시 벌려봐.";
+  if (d <= 1) return "기록 바로 위 — 몸이 새 사이즈를 재는 중이야";
+  if (d <= 2.5) return "이 정도까지는 이미 익숙해졌어";
+  return "여기서 멈췄어 — " + simFmt(dia) + "mm, 기록보다 +" + d + "mm";
+}
+function simDimLabel(ins, max){
+  const i = num(ins), m = num(max);
+  if (i && m && m !== i) return i + "/" + m + "mm";
+  return (i || m || "—") + "mm";
+}
+function simSheetHTML(){
+  const toys = simToys(), ws = simWishes();
+  let opts = '<option value="manual"' + (SIM.src === "manual" ? " selected" : "") + '>직접 입력 (mm)</option>';
+  if (toys.length) opts += '<optgroup label="보유">' + toys.map(t => '<option value="toy:' + t.id + '"' + (SIM.src === "toy:" + t.id ? " selected" : "") + '>' + esc(t.name) + ' · ' + simDimLabel(t.insert, t.max) + '</option>').join("") + '</optgroup>';
+  if (ws.length) opts += '<optgroup label="위시">' + ws.map(w => '<option value="wish:' + w.id + '"' + (SIM.src === "wish:" + w.id ? " selected" : "") + '>' + esc(w.name) + ' · ' + simDimLabel(wishIns(w), w.max) + '</option>').join("") + '</optgroup>';
+  const s = simSource(SIM.src);
+  const canMax = !!(s && num(s.max));
+  return '<div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1;min-width:0">' +
+      '<h3>삽입 판타지 시뮬레이터</h3>' +
+      '<div class="lead" style="margin-bottom:0">스팩 그대로의 비율로 링이 벌어져. 숫자가 아니라 눈으로 보는 사이즈야.</div></div>' +
+      '<button class="iconbtn" data-act="close-sheet" aria-label="닫기" style="width:34px;height:34px;flex:0 0 auto">' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+    '<div class="field" style="margin-top:4px"><label>기준</label><select id="simSrc">' + opts + '</select>' +
+      (SIM.src === "manual" ? '<input id="simManual" type="number" inputmode="decimal" step="0.5" min="1" max="200" value="' + (num(SIM.manual) || "") + '" placeholder="목표 지름 mm" style="margin-top:8px;text-align:center;font-variant-numeric:tabular-nums">' : '') +
+      '<div class="chips wrap" style="margin-top:9px">' +
+        '<button class="chip sm ' + (SIM.mode === "insert" ? "on" : "") + '" data-act="sim-mode" data-val="insert">삽입지름</button>' +
+        '<button class="chip sm ' + (SIM.mode === "max" ? "on" : "") + '" data-act="sim-mode" data-val="max"' + (canMax ? '' : ' disabled') + '>최대지름</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="chips wrap" style="margin-top:12px">' +
+      [30, 60, 120].map(d => '<button class="chip sm ' + (SIM.dur === d ? "on" : "") + '" data-act="sim-dur" data-val="' + d + '">' + d + '초 확장</button>').join("") +
+    '</div>' +
+    '<div class="simstage" style="margin-top:12px">' +
+      '<canvas id="simCanvas"></canvas>' +
+      '<div class="simcenter"><div class="v" id="simMm">0.0</div><div class="u">mm</div></div>' +
+      '<div class="simscale"><i id="simBar"></i><span id="simBarTxt">10mm</span></div>' +
+    '</div>' +
+    '<div class="simline" id="simLine"></div>' +
+    '<div class="simmeta" id="simMeta"></div>' +
+    '<div class="simacts">' +
+      '<button class="btn primary" id="simToggle" data-act="sim-start">확장 시작</button>' +
+      '<button class="btn" data-act="sim-record">이 지점 기록</button>' +
+      '<button class="btn ghost icon" data-act="sim-reset" aria-label="처음으로">↺</button>' +
+    '</div>' +
+    '<div class="sect"><div class="sect-head"><h2>최근 시뮬레이션</h2><span class="note">' + (state.simRuns || []).length + '건</span></div><div id="simRuns">' + simRunsHTML(6) + '</div></div>' +
+    '<div class="dim" style="font-size:11px;line-height:1.6;padding:0 4px">화면 배율은 기기마다 조금 달라 — 왼쪽 아래 10mm 자를 실제 자와 맞춰보면 정확해져.</div>' +
+    '<div style="height:6px"></div>';
+}
+function simRunsHTML(limit){
+  const runs = (state.simRuns || []).slice(0, limit || 6);
+  if (!runs.length) return '<div class="dim" style="font-size:12px;padding:10px 2px;line-height:1.6">아직 시뮬레이션 기록이 없어. 확장을 돌리다 멈춘 지점을 남겨봐.</div>';
+  return '<div class="card" style="padding:4px 13px">' + runs.map(r => {
+    const from = num(r.from), mm = num(r.mm);
+    const d = +(mm - from).toFixed(1);
+    return '<div class="simrow"><span class="v">' + simFmt(mm) + 'mm</span><span class="nm">' + esc(r.name || "—") + '</span>' +
+      '<span class="dd">' + (d > 0 ? "+" + d + "mm · " : "") + fmtDur(r.seconds) + ' · ' + esc((r.date || "").slice(5)) + '</span></div>';
+  }).join("") + '</div>';
+}
+function simUpdate(p, done){
+  const cv = $("#simCanvas");
+  const ref = currentMaxUsed();
+  const tgt = simValue();
+  const dia = SIM.cur || simStartDia(tgt);
+  const pulse = SIM.running ? (0.5 + 0.5 * Math.sin(performance.now() / 380)) : 0.22;
+  if (cv) {
+    const ppm = drawRing(cv, { dia: dia, ref: ref, tgt: tgt, pulse: pulse });
+    const bar = $("#simBar"); if (bar) bar.style.width = (10 * ppm).toFixed(1) + "px";
+  }
+  const mmEl = $("#simMm"); if (mmEl) mmEl.textContent = simFmt(dia);
+  const dEl = $("#simDelta"); if (dEl) dEl.textContent = simDeltaText(dia, ref);  const ln = $("#simLine");
+  if (ln) {
+    if (p == null) ln.textContent = tgt ? (simFmt(SIM.from) + "mm에서 " + simFmt(tgt) + "mm까지 — 확장 시작을 눌러봐") : "기준 토이를 고르거나 mm를 넣어줘";
+    else ln.textContent = simLineText(p, dia, ref, !!done);
+  }
+  const meta = $("#simMeta");
+  if (meta) {
+    const bits = [];
+    bits.push('<span class="badge" id="simDelta" style="background:rgba(244,42,68,.16);border-color:rgba(244,42,68,.45);color:#FFC6CE">' + simDeltaText(dia, ref) + '</span>');
+    bits.push('<span class="badge">목표 <b style="color:#FFC6CE">' + (tgt ? simFmt(tgt) + 'mm' : '—') + '</b></span>');
+    bits.push('<span class="badge">시작 ' + simFmt(SIM.from) + 'mm</span>');
+    if (ref && Math.abs(ref - SIM.from) > 0.05) bits.push('<span class="badge">기록 ' + simFmt(ref) + 'mm</span>');
+    meta.innerHTML = bits.join("");
+  }
+  const tg = $("#simToggle");
+  if (tg) {
+    tg.textContent = SIM.running ? "일시정지" : (SIM.elapsed > 300 ? "이어서" : "확장 시작");
+    tg.classList.toggle("primary", !SIM.running);
+  }
+}
+function simRedraw(){
+  const s = $("#sheet");
+  if (!s) return;
+  s.innerHTML = '<div class="grab"></div>' + simSheetHTML();
+  simUpdate(null, false);
+}
+function openSimSheet(key){
+  SIM.src = key || SIM.src || simDefaultKey();
+  if (SIM.src !== "manual" && !simSource(SIM.src)) SIM.src = simDefaultKey();
+  if (SIM.src === "manual" && !num(SIM.manual)) SIM.manual = targetMm();
+  SIM.mode = "insert"; SIM.running = false; SIM.done = false; SIM.elapsed = 0;
+  SIM.from = simStartDia(simValue()); SIM.cur = SIM.from;
+  openSheet(simSheetHTML());
+  simUpdate(null, false);
+}
+function simRetarget(){
+  SIM.running = false;
+  if (SIM.raf) { cancelAnimationFrame(SIM.raf); SIM.raf = 0; }
+  SIM.elapsed = 0; SIM.done = false;
+  SIM.from = simStartDia(simValue()); SIM.cur = SIM.from;
+  simUpdate(null, false);
+}
+function simStart(){
+  if (SIM.running) { simPause(); return; }
+  const tgt = simValue();
+  if (!tgt || tgt < 1) { toast("기준 토이를 고르거나 mm를 넣어줘"); return; }
+  if (SIM.done || SIM.elapsed >= SIM.dur * 1000 - 200 || SIM.cur >= tgt - 0.05) simRetarget();
+  if (SIM.cur >= tgt - 0.05) SIM.cur = simStartDia(tgt);
+  SIM.running = true; SIM.done = false;
+  SIM.t0 = performance.now() - SIM.elapsed;
+  SIM.raf = requestAnimationFrame(simTick);
+}
+function simTick(){
+  if (!SIM.running) return;
+  const tgt = simValue() || SIM.from;
+  const now = performance.now();
+  const dur = Math.max(1000, SIM.dur * 1000);
+  const p = clamp((now - SIM.t0) / dur, 0, 1);
+  SIM.elapsed = now - SIM.t0;
+  const eased = p;   // 타이머 그대로 — 일정한 속도에 맥동을 얹어 "천천히" 느끼게
+  SIM.cur = SIM.from + (tgt - SIM.from) * eased;
+  if (p >= 1) {
+    SIM.cur = tgt; SIM.running = false; SIM.done = true; SIM.elapsed = dur; SIM.raf = 0;
+    simUpdate(1, true);
+    if (navigator.vibrate) try { navigator.vibrate([16, 44, 26]); } catch (e) {}
+    return;
+  }
+  simUpdate(p, false);
+  SIM.raf = requestAnimationFrame(simTick);
+}
+function simPause(){
+  if (!SIM.running) return;
+  SIM.running = false;
+  if (SIM.raf) { cancelAnimationFrame(SIM.raf); SIM.raf = 0; }
+  simUpdate(SIM.elapsed / Math.max(1000, SIM.dur * 1000), false);
+  const ln = $("#simLine");
+  if (ln) ln.textContent = simPauseLine(SIM.cur, currentMaxUsed());
+}
+function simStopAnim(){
+  SIM.running = false;
+  if (SIM.raf) { cancelAnimationFrame(SIM.raf); SIM.raf = 0; }
+}
+function simRecord(){
+  const tgt = simValue();
+  if (!SIM.cur || !tgt) { toast("먼저 기준을 고르고 확장을 시작해줘"); return; }
+  const d = new Date();
+  state.simRuns.unshift(normSimRun({
+    id: uid(), date: isoLocal(d), at: pad2(d.getHours()) + ":" + pad2(d.getMinutes()),
+    name: simName(), mode: SIM.mode,
+    from: SIM.from, mm: SIM.cur, target: tgt, seconds: Math.round(SIM.elapsed / 1000)
+  }));
+  state.simRuns = state.simRuns.slice(0, 80);
+  save();
+  renderTab();
+  const box = $("#simRuns");
+  if (box) box.innerHTML = simRunsHTML(6);
+  toast(simFmt(SIM.cur) + "mm 지점을 기록했어");
+  if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+}
+function simEntryHTML(){
+  const cur = currentMaxUsed();
+  const own = state.toys.filter(t => num(t.insert) > 0).map(t => num(t.insert)).sort((a, b) => b - a)[0] || 0;
+  const show = cur || own;
+  const last = (state.simRuns || [])[0];
+  const sub = last
+    ? "최근 " + simFmt(last.mm) + "mm · " + esc(String(last.date || "").slice(5)) + " 기록 — 다시 벌려보기"
+    : (cur ? "기록 " + cur + "mm에서 다음 스팩까지 — 확장·일시정지·기록" : "스팩 비율 그대로 — 확장·일시정지·기록");
+  return '<div class="sect"><div class="sect-head"><h2>삽입 판타지 시뮬레이터</h2><span class="note">스팩 그대로의 비율</span></div>' +
+    '<button class="entrycard" data-act="sim-open">' +
+      '<div class="mini-ring">' + (show || "0") + '<small>MM</small></div>' +
+      '<div class="tx"><b>네온 링을 실제 비율로 벌려봐</b><span>' + sub + '</span></div>' +
+      '<span class="go">›</span>' +
+    '</button></div>';
+}
+
+/* ---- B. 다음 사이즈 예고 시퀀스 ---- */
+function seqWishCands(){
+  const cur = currentMaxUsed();
+  return (state.wishlist || []).map(w => ({ w: w, ins: wishIns(w) })).filter(x => x.ins > cur + 0.1).sort((a, b) => a.ins - b.ins);
+}
+function seqTargetInfo(){
+  if (state.target && num(state.target) > 0) return { mm: num(state.target), from: "manual", name: "" };
+  const c = seqWishCands();
+  if (c.length) return { mm: c[0].ins, from: "wish", name: c[0].w.name };
+  return { mm: targetMm(), from: "target", name: "" };
+}
+function seqInfo(){
+  const cur = currentMaxUsed();
+  const ti = seqTargetInfo();
+  const tgt = ti.mm > 0 ? ti.mm : Math.ceil((cur + 5) / 5) * 5;
+  const own = state.toys.filter(t => num(t.insert) > 0).map(t => num(t.insert)).sort((a, b) => a - b);
+  // 기록이 없으면 가장 작은 보유 삽입지름부터 — 단 목표보다 크면 0부터
+  const anchor = cur > 0 ? cur : (own.length && own[0] < tgt ? own[0] : 0);
+  const base = (state.seq.base && num(state.seq.base) > 0) ? num(state.seq.base) : anchor;
+  const level = Math.max(cur, base);
+  const step = num(state.seq.step) || 0.5;
+  const span = Math.max(step, +(tgt - base).toFixed(1));
+  const rungs = Math.max(1, Math.ceil(span / step));
+  const days = (state.seq.days || []).slice();
+  const done = Math.min(rungs, days.length);
+  const checked = days.indexOf(todayStr()) >= 0;
+  const realPct = clamp(((cur - base) / span) * 100, 0, 100);
+  const pct = clamp(Math.max((done / rungs) * 100, realPct), 0, 100);
+  const ready = pct >= 99.5 || cur >= tgt - 0.05;
+  const todayMm = Math.min(tgt, +(base + (checked ? done : done + 1) * step).toFixed(1));
+  const tomorrowMm = Math.min(tgt, +(base + (checked ? done + 1 : done + 2) * step).toFixed(1));
+  const ok = cur > 0 || state.toys.some(t => num(t.insert) > 0) || (state.wishlist || []).length > 0;
+  return {
+    ok: ok, cur: cur, anchor: anchor, level: level, tgt: tgt, base: base, step: step, span: span, rungs: rungs, done: done,
+    pct: pct, checked: checked, ready: ready, todayMm: todayMm, tomorrowMm: tomorrowMm,
+    days: days, streak: streakOf(days), ti: ti, left: Math.max(0, +(tgt - level).toFixed(1))
+  };
+}
+function seqCheck(auto){
+  const i = seqInfo();
+  if (!i.ok) { if (!auto) toast("먼저 토이나 위시 후보에 치수를 넣어줘"); return false; }
+  if (i.checked) { if (!auto) toast("오늘은 이미 체크했어"); return false; }
+  if (!state.seq.base) state.seq.base = +i.base.toFixed(1);
+  state.seq.days = Array.from(new Set((state.seq.days || []).concat([todayStr()]))).sort().slice(-400);
+  state.seq.updatedAt = Date.now();
+  save();
+  const after = seqInfo();
+  renderTab();
+  if (!auto) {
+    toast("오늘 예고 체크 · " + Math.round(after.pct) + "% 접근");
+    if (navigator.vibrate) try { navigator.vibrate([12, 34, 16]); } catch (e) {}
+  }
+  return true;
+}
+function seqSetTarget(mm, quiet){
+  const v = num(mm);
+  if (!v || v < 1) { toast("1mm 이상으로 넣어줘"); return false; }
+  const changed = num(state.target) !== +v.toFixed(1);
+  state.target = +v.toFixed(1);
+  if (changed) { state.seq.base = +currentMaxUsed().toFixed(1) || null; state.seq.days = []; }
+  state.seq.updatedAt = Date.now();
+  save(); refresh();
+  if (!quiet) toast("목표 " + state.target + "mm" + (changed ? " · 시퀀스를 다시 시작해" : ""));
+  return true;
+}
+function seqSetStep(step){
+  const v = num(step);
+  state.seq.step = SEQ_STEPS.includes(v) ? v : 0.5;
+  state.seq.updatedAt = Date.now();
+  save(); renderTab();
+}
+function seqClear(){
+  if (!confirm("예고 시퀀스를 초기화할까? 체크한 날짜가 지워져.")) return;
+  state.seq = normSeq(null);
+  save(); refresh();
+  toast("시퀀스를 초기화했어");
+}
+function seqSectionHTML(){
+  const i = seqInfo();
+  if (!i.ok) {
+    return '<div class="sect"><div class="sect-head"><h2>다음 사이즈 예고 시퀀스</h2><span class="note">목표까지 매일 한 칸</span></div>' +
+      '<div class="empty" style="padding:24px 18px"><strong>아직 예고할 사이즈가 없어</strong>토이를 등록하거나 위시 후보에 치수를 넣으면<br>다음 사이즈까지 매일 조금씩 예고해줄게.</div></div>';
+  }
+  const srcTxt = i.ti.from === "wish" ? "위시 자동 · " + esc(i.ti.name) : i.ti.from === "manual" ? "직접 설정" : "마일스톤 자동";
+  const guide = i.ready
+    ? '이제 <b>' + simFmt(i.tgt) + 'mm</b>를 실제로 만나도 놀라지 않을 준비 완료 — 천천히 그 사이즈를 상상해봐.'
+    : (i.checked
+      ? '오늘 체크 완료 — <b>' + simFmt(i.todayMm) + 'mm</b> 구간까지 데워졌어. 내일은 <b>' + simFmt(i.tomorrowMm) + 'mm</b>.'
+      : '오늘 예고 — <b>' + simFmt(i.todayMm) + 'mm</b> 구간. 지금보다 <b>+' + Math.max(0, +(i.todayMm - i.level).toFixed(1)) + 'mm</b>를 상상하며 워밍업해.');
+  const days = [];
+  for (let k = 6; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); days.push(d); }
+  const wk = ["일", "월", "화", "수", "목", "금", "토"];
+  let html = '<div class="sect"><div class="sect-head"><h2>다음 사이즈 예고 시퀀스</h2><span class="note">' + srcTxt + '</span></div>' +
+    '<div class="seqhero">' +
+      '<div class="top"><div class="pct">' + Math.round(i.pct) + '<small>%</small></div>' +
+        '<div class="tgt">목표 <b>' + simFmt(i.tgt) + 'mm</b><br>' + (i.left > 0 ? '남은 ' + simFmt(i.left) + 'mm' : '목표 도달') + '</div></div>' +
+      '<div class="bar" style="margin-top:11px"><i style="width:' + i.pct + '%"></i></div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums"><span>시작 ' + simFmt(i.base) + 'mm</span><span>' + simFmt(i.tgt) + 'mm</span></div>' +
+      '<div class="seqguide">' + guide + '</div>' +
+      '<div class="seqdays">' + days.map(d => {
+        const s = isoLocal(d), on = i.days.indexOf(s) >= 0;
+        return '<div class="d ' + (on ? 'on' : '') + ' ' + (s === todayStr() ? 'today' : '') + '"><i></i>' + wk[d.getDay()] + '</div>';
+      }).join("") + '</div>' +
+      '<div class="row" style="margin-top:12px;gap:8px">' +
+        '<button class="btn primary" style="flex:1" data-act="seq-check"' + (i.checked ? ' disabled' : '') + '>' + (i.checked ? '오늘 예고 완료' : '오늘 예고 체크') + '</button>' +
+        '<button class="btn" style="flex:0 0 auto;padding:12px 14px;font-size:13px" data-act="seq-open">목표</button>' +
+      '</div>' +
+      '<div class="dim" style="font-size:11px;margin-top:9px;line-height:1.55;font-variant-numeric:tabular-nums">' + i.streak + '일 연속 · 총 ' + i.days.length + '일 · 하루 +' + i.step + 'mm · ' + i.rungs + '칸 남음</div>' +
+    '</div></div>';
+  return html;
+}
+function seqMiniHTML(){
+  const i = seqInfo();
+  if (!i.ok) return "";
+  return '<div class="sect"><div class="sect-head"><h2>오늘의 예고</h2><span class="note">' + simFmt(i.tgt) + 'mm까지 ' + Math.round(i.pct) + '%</span></div>' +
+    '<div class="card seqmini" style="padding:13px">' +
+      '<div class="row" style="align-items:baseline;gap:7px"><b style="font-size:14px;font-variant-numeric:tabular-nums">' + (i.ready ? simFmt(i.tgt) + 'mm 준비 완료' : simFmt(i.todayMm) + 'mm 구간') + '</b>' +
+        '<span class="badge" style="margin-left:auto">+' + i.step + 'mm/일</span></div>' +
+      '<div class="dim" style="font-size:11.5px;margin-top:5px;line-height:1.5">' + (i.ready ? '이제 그 사이즈를 만나도 놀라지 않을 준비 — 천천히 상상해봐.' : '지금보다 +' + Math.max(0, +(i.todayMm - i.level).toFixed(1)) + 'mm를 상상하며 워밍업.') + '</div>' +
+      '<div class="bar"><i style="width:' + i.pct + '%"></i></div>' +
+      '<button class="btn wide" data-act="seq-check"' + (i.checked ? ' disabled style="background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:#6EE7B7"' : '') + ' style="margin-top:11px">' + (i.checked ? '오늘 예고 완료' : '오늘 예고 체크') + '</button>' +
+    '</div></div>';
+}
+function openSeqSheet(){
+  const i = seqInfo();
+  const cands = (state.wishlist || []).map(w => ({ w: w, ins: wishIns(w) })).filter(x => x.ins > 0).sort((a, b) => a.ins - b.ins);
+  openSheet(
+    '<h3>다음 사이즈 예고 시퀀스</h3><div class="lead">목표 사이즈까지 매일 한 칸씩 — 상상으로 먼저 데워지는 시퀀스야.</div>' +
+    '<div class="card" style="padding:9px 14px">' +
+      '<div class="kv"><span>현재 최고 기록</span><b>' + (i.cur ? simFmt(i.cur) + 'mm' : '기록 없음 · ' + simFmt(i.anchor) + 'mm부터') + '</b></div>' +
+      '<div class="kv"><span>지금 목표</span><b>' + simFmt(i.tgt) + 'mm</b></div>' +
+      '<div class="kv"><span>하루 한 칸</span><b>+' + i.step + 'mm</b></div>' +
+      '<div class="kv"><span>남은 칸</span><b>' + Math.max(0, i.rungs - i.done) + '칸 · 체크 ' + i.days.length + '일</b></div>' +
+    '</div>' +
+    '<div class="field"><label>목표 사이즈 (mm)</label><div class="goalbox" style="margin-top:0">' +
+      '<input id="seqInput" type="number" inputmode="decimal" step="0.5" min="1" max="200" value="' + simFmt(i.tgt) + '" aria-label="목표 사이즈">' +
+      '<span class="muted" style="font-size:13px">mm</span>' +
+      '<button class="btn" data-act="seq-save-target" style="padding:10px 14px">저장</button></div>' +
+      '<div class="hint">목표를 바꾸면 오늘 기록부터 시퀀스가 다시 시작해.</div></div>' +
+    (cands.length ? '<div class="field"><label>위시 후보에서</label><div class="chips wrap">' +
+      cands.map(c => '<button class="chip sm" data-act="seq-target" data-id="' + c.w.id + '">' + esc(c.w.name) + ' ' + c.ins + 'mm</button>').join("") + '</div></div>' : '') +
+    '<div class="field"><label>하루 한 칸</label><div class="chips wrap">' +
+      SEQ_STEPS.map(s => '<button class="chip sm ' + (i.step === s ? 'on' : '') + '" data-act="seq-step" data-val="' + s + '">+' + s + 'mm</button>').join("") +
+    '</div><div class="hint">작을수록 완만하게 — 0.5mm면 8.8mm 차이를 18칸으로 나눠.</div></div>' +
+    '<div class="sheet-acts"><button class="btn danger" data-act="seq-clear" style="flex:0 0 auto;padding:12px 14px">초기화</button><button class="btn primary" data-act="close-sheet">닫기</button></div><div style="height:6px"></div>'
+  );
+}
+
+/* ============================================================
+   v1.3 — 자세 가이드 & 추천 (네온 실루엘 10종 · 로컬 참고 사진)
+   ============================================================ */
+const POSES = [
+  { id: "p1", n: 1, title: "무릎 꿇고 상체 눞히기", sub: "엉덩이를 높여 각을 만드는 기본 딥 앵글", ang: "정면 25~35°", depth: 4,
+    angle: "정면 25~35° 위 — 항문관이 골게 펴지면서 깊이 들어가는 각",
+    point: "전립선 앞벽 · 안쪽 깊은 곳",
+    spec: "길이 110~150mm · 삽입 30~40mm · 살짝 굽은 딜도",
+    len: [110, 150], dia: [26, 42], types: ["딜도", "프로브"],
+    tip: "가슴을 바닥에 붙이고 엉덩이를 들어 각을 만들기. 순은 앞으로 뻗어 어꺠 힘을 빼.",
+    breath: "코로 4초 들어마시고 8초 내쉬며, 밀어 넣는 순간은 내쉬는 숨에 태워.",
+    segs: [
+      [[[122, 56], [106, 72], [86, 88], [66, 100]], 11],
+      [[[66, 100], [56, 104]], 6.5],
+      [[[122, 56], [134, 84], [136, 108]], 9.5],
+      [[[136, 108], [114, 118], [100, 120]], 8],
+      [[[68, 98], [58, 114], [78, 121]], 6],
+    ], head: [50, 106], toy: [158, 34, 132, 52] },
+  { id: "p2", n: 2, title: "엎드려 골반 들기", sub: "상체는 바닥에 두고 골반만 들어 올리는 전립선 직격", ang: "골반 -15°", depth: 3,
+    angle: "골반을 들면 15° 아래로 — 복벽 쪽에서 눌러 들어오는 각",
+    point: "전립선 후면 · 방광 아래",
+    spec: "길이 100~140mm · 삽입 25~35mm · 굽은 플러그나 딜도",
+    len: [90, 130], dia: [24, 38], types: ["플러그", "딜도"],
+    tip: "팔꾸치로 상체를 받치고 허리는 천천히. 순은 엉덩이 옆 바닥에 둬.",
+    breath: "짧게 끊어 내쉬기 — 숨 참으면 힘이 들어가 각이 뭉개져.",
+    segs: [
+      [[[56, 114], [84, 106], [112, 86]], 11],
+      [[[56, 114], [44, 112]], 6.5],
+      [[[112, 86], [120, 100], [128, 114]], 9.5],
+      [[[128, 114], [114, 120], [104, 122]], 8],
+      [[[58, 116], [50, 122], [72, 122]], 6],
+    ], head: [40, 116], toy: [150, 74, 124, 84] },
+  { id: "p3", n: 3, title: "등 대고 다리 완전히 들어올리기", sub: "눌혀서 다리만 올리면 항문관이 정면으로 열림", ang: "정면 0~10°", depth: 4,
+    angle: "정면 0~10° — 다리를 들수록 항문관이 정면으로 열려",
+    point: "앞벽 · 전립선 하단",
+    spec: "길이 120~160mm · 삽입 30~42mm · 골은 딜도",
+    len: [120, 160], dia: [28, 44], types: ["딜도"],
+    tip: "무릎을 가슴 쪽으로 당기고 순으로 허버지 뒤를 잡아 고정.",
+    breath: "다리 힘을 빼고 숨을 길게 — 내쉬면 다리가 더 열려.",
+    segs: [
+      [[[54, 106], [86, 107], [118, 109]], 11],
+      [[[118, 109], [138, 82], [128, 52]], 9.5],
+      [[[128, 52], [120, 38]], 8],
+      [[[118, 109], [152, 86], [146, 54]], 9.5],
+      [[[146, 54], [138, 40]], 8],
+      [[[54, 106], [68, 118], [88, 119]], 6],
+    ], head: [40, 104], toy: [148, 126, 126, 116] },
+  { id: "p4", n: 4, title: "옆으로 누워 한쪽 다리 들기", sub: "측면 접근으로 괄약근을 비틀어 자극", ang: "비스듬 30°", depth: 3,
+    angle: "비스듬 30° — 옆에서 들어와 괄약근 한쪽을 비틀어 자극",
+    point: "괄약근 측면 · 전립선 좌우",
+    spec: "길이 90~130mm · 삽입 28~38mm · 굵고 짧은 플러그",
+    len: [90, 130], dia: [30, 45], types: ["플러그", "딜도"],
+    tip: "올쪽 다리는 무릎을 굽혀 앞으로. 순은 아래로 뻗어 몸이 굴러가지 않게 잡아.",
+    breath: "천천히 깊게 — 옆으로 누우면 숨이 얕아지기 쉬워.",
+    segs: [
+      [[[58, 90], [86, 97], [112, 104]], 11],
+      [[[112, 104], [138, 112], [166, 116]], 9.5],
+      [[[112, 104], [126, 80], [152, 56]], 9.5],
+      [[[58, 90], [72, 102], [90, 108]], 6],
+    ], head: [44, 86], toy: [152, 100, 128, 106] },
+  { id: "p5", n: 5, title: "벽·침대 끝 기대서 앉아 받기", sub: "체중을 실어 각도를 고정하고 깊이를 유지", ang: "정면 0°", depth: 5,
+    angle: "정면 0° — 체중이 실리면 각도가 흔들리지 않고 고정돼",
+    point: "전립선 전체 · 깊이 유지",
+    spec: "길이 130~180mm · 흠착이나 받침이 있는 딜도",
+    len: [130, 180], dia: [30, 46], types: ["딜도"],
+    tip: "상체를 접혀 각도를 조절하고, 순은 벽이나 침대를 짚어 체중을 나눠.",
+    breath: "앉는 순간 내쉬고, 멈출 땐 코로 — 체중으로 눌러 들어가.",
+    segs: [
+      [[[82, 76], [94, 94], [104, 110]], 11],
+      [[[104, 110], [126, 96], [142, 90]], 9.5],
+      [[[142, 90], [148, 104], [146, 120]], 8],
+      [[[84, 82], [70, 92], [62, 104]], 6],
+    ], head: [74, 66], toy: [174, 104, 148, 100], wall: [[56, 40], [56, 122]] },
+  { id: "p6", n: 6, title: "쪼그려 앉아 체중 실기", sub: "수직으로 눌러 들어와 전립선 정면을 강하게 압박", ang: "수직 0°", depth: 5,
+    angle: "수직 0° — 아래에서 위로 눌러 들어와 전립선 정면을 압박",
+    point: "전립선 정면 · 가장 강한 압",
+    spec: "길이 100~140mm · 삽입 32~42mm · 받침 있는 플러그",
+    len: [100, 140], dia: [30, 44], types: ["플러그", "딜도"],
+    tip: "발뒤꾸치를 살짝 들고 무릎을 벌려 균형, 순은 무릎에.",
+    breath: "앉을 때 4초 내쉬고 2초 멈춤 — 급하게 앉으면 각이 흐트러져.",
+    segs: [
+      [[[90, 60], [98, 78], [103, 98]], 11],
+      [[[103, 98], [124, 86], [137, 92]], 9.5],
+      [[[137, 92], [131, 108], [128, 120]], 8],
+      [[[94, 68], [112, 80], [126, 86]], 6],
+    ], head: [86, 48], toy: [120, 130, 106, 108] },
+  { id: "p7", n: 7, title: "엎드려 다리 모으기", sub: "다리를 모을수록 조임이 세지는 타이트 압박", ang: "정면 10°", depth: 2,
+    angle: "정면 10° · 다리를 모을수록 괄약근 조임이 세짐",
+    point: "괄약근 전체 · 얕고 강한 압",
+    spec: "길이 70~110mm · 삽입 22~32mm · 작은 플러그",
+    len: [70, 110], dia: [20, 34], types: ["플러그"],
+    tip: "다리·엉덩이 힘을 3초 쥐고 6초 풀기. 순은 베개를 잡아 상체를 고정해.",
+    breath: "쥘 때 숨 참지 말고 짧게 내쉬기.",
+    segs: [
+      [[[58, 110], [88, 112], [118, 113]], 11],
+      [[[118, 113], [146, 115], [176, 116]], 9.5],
+      [[[118, 113], [148, 119], [176, 120]], 8],
+      [[[58, 110], [62, 120], [82, 121]], 6],
+    ], head: [44, 106], toy: [146, 92, 126, 110] },
+  { id: "p8", n: 8, title: "베개 받치고 골반 각도 올리기", sub: "베개 높이로 미세 조정 — 짧은 토이도 닿는 각", ang: "골반 25~35°", depth: 3,
+    angle: "베개로 25~35° 위 — 전립선이 가장 가까워지는 각",
+    point: "전립선 앞면 · 짧은 토이도 닿는 각",
+    spec: "길이 80~120mm · 삽입 25~35mm · 짧은 딜도나 프로브",
+    len: [80, 120], dia: [24, 38], types: ["프로브", "딜도", "플러그"],
+    tip: "베개 높이로 각을 미세 조정. 순은 배 위에 두고 복식호흡.",
+    breath: "배로 숨쉬기 — 배가 오르내릴 때 전립선이 토이에 닿아.",
+    segs: [
+      [[[58, 100], [88, 101], [116, 103]], 11],
+      [[[116, 103], [140, 80], [128, 58]], 9.5],
+      [[[128, 58], [114, 44]], 8],
+      [[[58, 100], [74, 114], [96, 115]], 6],
+    ], head: [44, 96], toy: [148, 96, 128, 100], pillow: [100, 112, 44, 11] },
+  { id: "p9", n: 9, title: "무릎 세우고 상체 젖히기", sub: "상체를 젖힐수록 각이 열리는 깊은 자세", ang: "정면 10~20°", depth: 4,
+    angle: "정면 10~20° — 상체를 젖힐수록 각이 열려",
+    point: "전립선 하단 · 깊은 곳",
+    spec: "길이 110~150mm · 삽입 30~40mm · 굽은 딜도",
+    len: [110, 150], dia: [28, 42], types: ["딜도"],
+    tip: "한 순은 뒤를 짚고 상체를 천천히. 무릎은 세운 채 유지해.",
+    breath: "젖힐 때 길게 내쉬고, 돌아올 때 들어마셔.",
+    segs: [
+      [[[64, 80], [88, 96], [110, 110]], 11],
+      [[[110, 110], [128, 92], [142, 80]], 9.5],
+      [[[142, 80], [140, 100], [136, 118]], 8],
+      [[[64, 80], [50, 96], [48, 114]], 6],
+    ], head: [54, 68], toy: [160, 98, 136, 106] },
+  { id: "p10", n: 10, title: "옆으로 눞혀 깊이 고정", sub: "자세가 고정돼 깊이를 그대로 유지하는 롱 홀드", ang: "비스듬 20°", depth: 4,
+    angle: "비스듬 20° · 자세가 고정돼 깊이가 유지돼",
+    point: "전립선 지속 압 · 롱 홀드",
+    spec: "길이 120~160mm · 삽입 28~38mm",
+    len: [120, 160], dia: [26, 40], types: ["딜도", "플러그"],
+    tip: "2~3분 그대로 유지. 순은 무릎 아래로 넣어 몸이 흔들리지 않게.",
+    breath: "숨만 세며 버티기 — 힘은 빼고 무게만.",
+    segs: [
+      [[[60, 96], [88, 102], [114, 108]], 11],
+      [[[114, 108], [146, 102], [176, 103]], 9.5],
+      [[[114, 108], [148, 114], [178, 114]], 8],
+      [[[60, 96], [76, 104], [94, 110]], 6],
+    ], head: [46, 90], toy: [156, 98, 128, 106], hold: true },
+];
+
+function poseChaikin(pts, it){
+  let p = pts.map(x => x.slice());
+  for (let k = 0; k < (it || 2); k++){
+    const out = [p[0]];
+    for (let i = 0; i < p.length - 1; i++){
+      const a = p[i], b = p[i + 1];
+      out.push([a[0] + (b[0] - a[0]) * 0.25, a[1] + (b[1] - a[1]) * 0.25]);
+      out.push([a[0] + (b[0] - a[0]) * 0.75, a[1] + (b[1] - a[1]) * 0.75]);
+    }
+    out.push(p[p.length - 1]);
+    p = out;
+  }
+  return p;
+}
+function posePathD(pts){
+  return "M " + poseChaikin(pts, 2).map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L ");
+}
+function poseSVG(p){
+  if (p._svg) return p._svg;
+  let glows = "", mids = "", cores = "";
+  p.segs.forEach(s => {
+    const d = posePathD(s[0]), w = s[1];
+    glows += '<path d="' + d + '" fill="none" stroke="#F42A44" stroke-opacity=".13" stroke-width="' + (w * 2).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    mids += '<path d="' + d + '" fill="none" stroke="#E8203B" stroke-opacity=".60" stroke-width="' + w.toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    cores += '<path d="' + d + '" fill="none" stroke="#FF7D8F" stroke-opacity=".85" stroke-width="' + Math.max(1.3, w * 0.16).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  });
+  const hx = p.head[0], hy = p.head[1];
+  const head = '<circle cx="' + hx + '" cy="' + hy + '" r="13" fill="#F42A44" fill-opacity=".16"/>' +
+    '<circle cx="' + hx + '" cy="' + hy + '" r="8.6" fill="#F42A44" fill-opacity=".42"/>' +
+    '<circle cx="' + hx + '" cy="' + hy + '" r="8.6" fill="none" stroke="#FF7D8F" stroke-width="1.5"/>';
+  let extra = "";
+  if (p.wall) extra += '<path d="M ' + p.wall[0][0] + ' ' + p.wall[0][1] + ' L ' + p.wall[1][0] + ' ' + p.wall[1][1] + '" stroke="#D2D8E2" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>';
+  if (p.pillow) extra += '<rect x="' + p.pillow[0] + '" y="' + p.pillow[1] + '" width="' + p.pillow[2] + '" height="' + p.pillow[3] + '" rx="4" fill="#D2D8E2" fill-opacity=".10" stroke="#D2D8E2" stroke-opacity=".34" stroke-width="1.2" stroke-dasharray="3 3"/>';
+  if (p.toy){
+    const t = p.toy;
+    extra += '<line x1="' + t[0] + '" y1="' + t[1] + '" x2="' + t[2] + '" y2="' + t[3] + '" stroke="#D2D8E2" stroke-opacity=".9" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="' + t[0] + '" y1="' + t[1] + '" x2="' + t[2] + '" y2="' + t[3] + '" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1" stroke-linecap="round"/>' +
+      '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="8" fill="#F42A44" fill-opacity=".22"/>' +
+      '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="4" fill="#FF4A62"/>';
+  }
+  if (p.hold) for (let k = -1; k <= 1; k++) extra += '<path d="M ' + (150 + k * 10) + ' 84 q 5 -6 10 0" fill="none" stroke="#D2D8E2" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>';
+  const floor = '<path d="M 4 126 L 196 126" stroke="#D2D8E2" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M 4 130 L 196 130" stroke="#D2D8E2" stroke-opacity=".07" stroke-width="5" stroke-linecap="round"/>' +
+    '<ellipse cx="100" cy="126" rx="86" ry="16" fill="#F42A44" fill-opacity=".08"/>';
+  p._svg = '<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">' +
+    floor + '<g transform="translate(100 66) scale(1.2) translate(-100 -66)">' + glows + mids + head + cores + extra + '</g></svg>';
+  return p._svg;
+}
+
+/* ---- 토이 맞춤 추천 ---- */
+let chView = "today";
+let poseToyId = "";
+let posePhotoTarget = "";
+function poseToy(){
+  let t = poseToyId ? state.toys.find(x => x.id === poseToyId) : null;
+  if (!t && state.todayPick && state.todayPick.date === todayStr()) t = state.toys.find(x => x.id === state.todayPick.id);
+  if (!t) t = state.toys[0] || null;
+  return t;
+}
+function poseFit(p, t){
+  const len = num(t.length), ins = num(t.insert) || estInsert(t.insert, t.max);
+  const bits = [];
+  let score = 0;
+  if (len){
+    if (len >= p.len[0] && len <= p.len[1]) { score += 34; bits.push("길이 " + len + "mm · 권장 " + p.len[0] + "~" + p.len[1] + " 안"); }
+    else if (len < p.len[0]) {
+      const d = p.len[0] - len;
+      score += d <= 25 ? 15 : -6;
+      bits.push("길이 " + len + "mm · 권장보다 " + d + "mm 짧아 " + (d <= 25 ? "얕게 쓰면 OK" : "깊이 부족"));
+    } else {
+      const d = len - p.len[1];
+      score += d <= 40 ? 12 : -4;
+      bits.push("길이 " + len + "mm · 권장보다 " + d + "mm 길어 " + (d <= 40 ? "끝만 덜 넣으면 OK" : "조절 필요"));
+    }
+  } else { score += 8; bits.push("길이 미입력 — 지름으로만 판단"); }
+  if (ins){
+    const want = clamp(3 + (ins - 33) / 6, 1, 5);
+    score += Math.max(0, 18 - Math.abs(p.depth - want) * 7);
+    bits.push("삽입 " + ins + "mm → 깊이 " + p.depth + "/5");
+  }
+  if (p.types.indexOf(t.type) >= 0) { score += 26; bits.push(t.type + " 타입 궁합"); }
+  else score -= 6;
+  if ((t.tags || []).indexOf("압박감") >= 0 && p.depth >= 4) score += 6;
+  score += (t.rating || 0) * 1.5;
+  return { score: score, reason: bits.slice(0, 2).join(" · ") };
+}
+function poseRecommend(t){
+  return POSES.map(p => Object.assign({ p: p }, poseFit(p, t)))
+    .sort((a, b) => b.score - a.score || a.p.n - b.p.n)
+    .slice(0, 3);
+}
+function poseCardHTML(p){
+  return '<div class="posecard" data-act="pose" data-id="' + p.id + '" role="button" aria-label="' + esc(p.n + ". " + p.title) + '">' +
+    '<div class="art">' + poseSVG(p) + '</div>' +
+    '<div class="cam" data-photo="pose:' + p.id + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/></svg></div>' +
+    '<b>' + p.n + '. ' + esc(p.title) + '</b><span class="ang">' + esc(p.ang) + ' · 깊이 ' + p.depth + '/5</span></div>';
+}
+function renderPoses(){
+  const t = poseToy();
+  let html = '<div class="sect" style="margin-top:0"><div class="sect-head"><h2>토이 맞춤 추천</h2><span class="note">' + (t ? "TOP 3" : "토이 없음") + '</span></div>';
+  if (!state.toys.length){
+    html += '<div class="empty" style="padding:26px 18px"><strong>보유 토이가 없어</strong>컬렉션에 토이를 등록하면 종류·지름·길이에 맞춰<br>가장 궁합 좋은 자세 3개를 골라줄게.</div></div>';
+  } else {
+    html += '<select id="poseToySel" aria-label="기준 토이">' + state.toys.map(x => '<option value="' + x.id + '"' + (t && x.id === t.id ? ' selected' : '') + '>' + esc(x.name) + ' · ' + esc(x.type || '기타') + '</option>').join("") + '</select>';
+    const recs = poseRecommend(t);
+    const dims = [num(t.insert) ? '삽입 ' + num(t.insert) + 'mm' : '', num(t.max) ? '최대 ' + num(t.max) + 'mm' : '', num(t.length) ? '길이 ' + num(t.length) + 'mm' : ''].filter(Boolean).join(' · ');
+    html += '<div class="card" style="padding:5px 14px;margin-top:10px">' +
+      '<div class="row" style="padding:9px 0 2px;gap:7px"><b style="font-size:13px">' + esc(t.name) + '</b>' +
+      '<span class="badge" style="margin-left:auto">' + esc(t.type || '기타') + '</span></div>' +
+      (dims ? '<div class="dim" style="font-size:11px;padding-bottom:4px">' + dims + '</div>' : '<div class="dim" style="font-size:11px;padding-bottom:4px">치수를 넣으면 추천이 더 정확해져</div>') +
+      recs.map((r, i) => '<button class="recrow" data-act="pose" data-id="' + r.p.id + '"><span class="rk">' + (i + 1) + '</span>' +
+        '<span class="rt"><b>' + r.p.n + '. ' + esc(r.p.title) + '</b><span>' + esc(r.reason) + '</span></span>' +
+        '<span class="go">›</span></button>').join("") +
+    '</div></div>';
+  }
+  html += '<div class="sect"><div class="sect-head"><h2>자세 10</h2><span class="note">전립선 각도 · 자극점</span></div>' +
+    '<div class="posegrid">' + POSES.map(poseCardHTML).join("") + '</div>' +
+    '<div class="dim" style="font-size:11px;margin-top:10px;line-height:1.6;padding:0 4px">새 사이즈를 한 번에 넣지 말고 지금 익숙한 깊이에서 각도만 바꿔보는 게 안전해. 통증이 있으면 바로 멈춰.</div></div>';
+  return html;
+}
+async function posePhotoPaint(id){
+  const slot = $("#poseSlot");
+  if (!slot) return;
+  const u = await photoURL("pose:" + id);
+  slot.innerHTML = u
+    ? '<img src="' + u + '" alt="내 참고 사진">'
+    : '<div style="text-align:center;line-height:1.6"><b style="display:block;color:#DAC6CA;font-size:12px;margin-bottom:3px">아직 사진 없음</b>내 폰 갤러리에서 골라 이 기기에만 넣을 수 있어</div>';
+  const del = $("#posePhotoDel");
+  if (del) del.classList.toggle("hidden", !u);
+}
+function openPoseSheet(id){
+  const p = POSES.find(x => x.id === id);
+  if (!p) return;
+  const t = poseToy();
+  const fit = t ? poseFit(p, t) : null;
+  const mine = t && num(t.length) >= p.len[0] && num(t.length) <= p.len[1];
+  openSheet(
+    '<div class="row" style="align-items:flex-start;gap:10px;margin-bottom:10px">' +
+      '<div style="flex:1;min-width:0"><h3 style="font-size:17px">' + p.n + '. ' + esc(p.title) + '</h3>' +
+      '<div class="lead" style="margin:3px 0 0">' + esc(p.sub) + '</div></div>' +
+      '<button class="iconbtn" data-act="close-sheet" aria-label="닫기" style="width:34px;height:34px;flex:0 0 auto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+    '<div class="poseart-big">' + poseSVG(p) + '</div>' +
+    '<div class="row" style="gap:6px;margin-top:9px;flex-wrap:wrap"><span class="posepill">깊이 ' + p.depth + '/5</span>' +
+      '<span class="posepill">' + esc(p.ang) + '</span>' +
+      (t ? '<span class="posepill" style="background:' + (mine ? 'rgba(52,211,153,.12)' : 'rgba(244,42,68,.10)') + ';border-color:' + (mine ? 'rgba(52,211,153,.32)' : 'rgba(244,42,68,.3)') + ';color:' + (mine ? '#6EE7B7' : '#FFB3BF') + '">' + esc(t.name) + (mine ? ' · 권장 길이 안' : ' · 추천 ' + (fit ? Math.round(fit.score) : '') + '점') + '</span>' : '') +
+    '</div>' +
+    '<div class="card" style="padding:6px 14px;margin-top:12px">' +
+      '<div class="kv"><span>전립선 각도</span><b style="text-align:right;max-width:64%;font-weight:600">' + esc(p.angle) + '</b></div>' +
+      '<div class="kv"><span>자극 포인트</span><b style="text-align:right;max-width:64%;font-weight:600">' + esc(p.point) + '</b></div>' +
+      '<div class="kv"><span>권장 스펙</span><b style="text-align:right;max-width:64%;font-weight:600">' + esc(p.spec) + '</b></div>' +
+    '</div>' +
+    '<div class="note-banner info" style="margin-top:12px"><span>◈</span><div><b style="font-weight:700">손 · 몸</b> — ' + esc(p.tip) + '</div></div>' +
+    '<div class="note-banner warn" style="margin-top:8px"><span>◌</span><div><b style="font-weight:700">호흡</b> — ' + esc(p.breath) + '</div></div>' +
+    '<div class="field"><label>내 참고 사진</label>' +
+      '<div class="poseslot" id="poseSlot"><span style="font-size:11px">불러오는 중</span></div>' +
+      '<div class="hint">기기 로컬(IndexedDB)에만 저장되고 서버로 안 가. 백업 JSON에도 안 들어가.</div>' +
+    '</div>' +
+    '<div class="sheet-acts"><button class="btn danger ' + 'hidden' + '" id="posePhotoDel" data-act="pose-photo-del" data-id="' + p.id + '" style="flex:0 0 auto;padding:12px 13px">사진 삭제</button>' +
+      '<button class="btn primary" data-act="pose-photo" data-id="' + p.id + '">사진 추가</button>' +
+      '<button class="btn" data-act="close-sheet">닫기</button></div><div style="height:6px"></div>'
+  );
+  posePhotoPaint(p.id);
+}
+
 /* ---------------- settings ---------------- */
 function renderSettings(){
   const bytes = new Blob([localStorage.getItem(LS_DATA) || ""]).size;
@@ -1518,10 +2406,13 @@ function renderSettings(){
   html += '<div class="sect"><div class="sect-head"><h2>저장 현황</h2></div><div class="card" style="padding:8px 14px">' +
     '<div class="kv"><span>등록된 토이</span><b>'+state.toys.length+'개</b></div>' +
     '<div class="kv"><span>사진</span><b>'+photoCacheCount()+'장</b></div>' +
+    '<div class="kv"><span>자세 참고 사진</span><b>'+posePhotoCount()+'장</b></div>' +
     '<div class="kv"><span>챌린지 완료</span><b>'+state.challenges.length+'일</b></div>' +
     '<div class="kv"><span>세션 기록</span><b>'+(state.sessions||[]).length+'건</b></div>' +
     '<div class="kv"><span>위시 후보</span><b>'+(state.wishlist||[]).length+'개</b></div>' +
     '<div class="kv"><span>소모품</span><b>'+(state.stock||[]).length+'종</b></div>' +
+    '<div class="kv"><span>예고 체크</span><b>'+(state.seq.days||[]).length+'일 · '+simFmt(seqInfo().tgt)+'mm 목표</b></div>' +
+    '<div class="kv"><span>시뮬 기록</span><b>'+(state.simRuns||[]).length+'건</b></div>' +
     '<div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:11px"><span>데이터 용량</span><b>'+kb+' KB</b></div>' +
   '</div><div class="dim" style="font-size:11.5px;margin-top:8px;padding:0 4px;line-height:1.6">기록은 localStorage, 사진은 IndexedDB에만 저장돼. 서버로 보내지 않고, 이 브라우저 데이터를 지우면 같이 사라져.</div></div>';
 
@@ -1529,7 +2420,7 @@ function renderSettings(){
     '<div class="li tap" data-act="reset"><div class="ic" style="color:#FDA4AF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></div><div class="tx"><b style="color:#FDA4AF">전체 초기화</b><span>토이·사진·챌린지·비밀번호 모두 삭제</span></div><span class="go">›</span></div>' +
   '</div></div>';
 
-  html += '<div class="foot">personal-collection · 기기 브라우저 전용<br>v1.1</div>';
+  html += '<div class="foot">personal-collection · 기기 브라우저 전용<br>v1.3</div>';
   return html;
 }
 
@@ -1556,7 +2447,8 @@ function refresh(){ save(); renderAll(); }
 /* photo count helper (cached) */
 let photoCache = new Set();
 async function syncPhotoCache(){ photoCache = new Set((await photoEntries()).map(e => e.id)); }
-function photoCacheCount(){ return photoCache.size; }
+function photoCacheCount(){ return Array.from(photoCache).filter(id => String(id).indexOf("pose:") !== 0).length; }
+function posePhotoCount(){ return Array.from(photoCache).filter(id => String(id).indexOf("pose:") === 0).length; }
 
 /* ---------------- sheet ---------------- */
 let sheetToyId = null;
@@ -1568,6 +2460,7 @@ function openSheet(html){
   hydrateThumbs();
 }
 function closeSheet(){
+  simStopAnim();
   $("#sheetwrap").classList.remove("open");
   $("#sheet").innerHTML = "";
   document.body.style.overflow = "";
@@ -1721,6 +2614,7 @@ function openSessionSheet(){
     '<div class="field"><label>루브</label><div class="chips wrap">' + LUBES.map(x => '<button class="chip sm ' + (x === sessLube ? "on" : "") + '" data-act="sess-lube" data-val="' + x + '">' + x + '</button>').join("") + '</div></div>' +
     '<div class="field"><label>오늘 컨디션</label><div class="chips wrap">' + CONDS.map(x => '<button class="chip sm ' + (x === sessCond ? "on" : "") + '" data-act="sess-cond" data-val="' + x + '">' + x + '</button>').join("") + '</div></div>' +
     '<div id="sessWarn"></div>' +
+    '<div class="row" style="margin-top:10px;gap:7px"><button class="mini" data-act="pose-for" data-id="' + sessToy + '">이 기구에 맞는 자세 보기</button></div>' +
     '<div class="field"><label>메모</label><textarea id="sessNote" maxlength="200" placeholder="짧게 (선택)"></textarea></div>' +
     '<div class="sheet-acts"><button class="btn" data-act="close-sheet">취소</button><button class="btn primary" data-act="save-session">저장</button></div><div style="height:6px"></div>'
   );
@@ -1755,7 +2649,8 @@ function saveSession(){
   closeSheet();
   swReset();
   refresh();
-  toast(c.level === "bad" ? "저장했어 · ⚠ 호환 나쁜 조합이야" : (c.level === "warn" ? "저장했어 · △ 주의 조합" : "세션 " + fmtDur(rec.seconds) + " 저장했어"));
+  const sq = seqCheck(true);
+  toast(c.level === "bad" ? "저장했어 · ⚠ 호환 나쁜 조합이야" : (c.level === "warn" ? "저장했어 · △ 주의 조합" : "세션 " + fmtDur(rec.seconds) + " 저장했어") + (sq ? " · 오늘 예고도 체크" : ""));
   if (navigator.vibrate) try { navigator.vibrate([12, 36, 18]); } catch (e) {}
 }
 function openSessionsSheet(){
@@ -1797,6 +2692,7 @@ function openDetail(id){
     '</div>' +
     '<div class="dims" style="display:flex;flex-wrap:wrap;column-gap:9px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums">' + dims.map(x => '<span>' + esc(x) + '</span>').join("") + '</div>' +
     (tags ? '<div class="tagrow">' + tags + '</div>' : '<div class="dim" style="font-size:11.5px;margin-top:8px">감각 태그 없음 — 수정에서 달면 룰렛이 참고해.</div>') +
+    ((num(t.insert) || num(t.max)) ? '<div class="row" style="margin-top:10px"><button class="mini hot" data-act="sim" data-id="' + t.id + '">이 사이즈 시뮬레이터</button></div>' : '') +
     (t.review ? '<div class="review" style="-webkit-line-clamp:0;display:block;margin-top:10px">' + esc(t.review) + '</div>' : '') +
     '<div class="sect" style="margin-top:16px"><div class="sect-head"><h2>루브 호환</h2><span class="note">' + (t.material ? esc(t.material) : "재질 미등록") + '</span></div>' +
       '<div class="card" style="padding:4px 14px">' + lubes + '</div>' +
@@ -1944,7 +2840,8 @@ async function exportData(withPhotos){
     data: {
       toys: state.toys, target: state.target, challenges: state.challenges,
       todayPick: state.todayPick || null, settings: state.settings,
-      sessions: state.sessions || [], wishlist: state.wishlist || [], stock: state.stock || []
+      sessions: state.sessions || [], wishlist: state.wishlist || [], stock: state.stock || [],
+      seq: state.seq || null, simRuns: state.simRuns || []
     },
     photos: null
   };
@@ -1980,6 +2877,7 @@ async function importData(file){
     '<div class="kv"><span>챌린지 완료</span><b>'+((data.challenges||[]).length)+'일</b></div>' +
     '<div class="kv"><span>세션 기록</span><b>'+((data.sessions||[]).length)+'건</b></div>' +
     '<div class="kv"><span>위시·소모품</span><b>'+((data.wishlist||[]).length)+' · '+((data.stock||[]).length)+'</b></div>' +
+    '<div class="kv"><span>예고·시올</span><b>'+(((data.seq&&data.seq.days)?data.seq.days.length:0))+'일 · '+((data.simRuns||[]).length)+'건</b></div>' +
     '<div class="kv"><span>사진</span><b>'+(hasPhotos?Object.keys(d.photos).length+"장":"없음")+'</b></div></div>' +
     '<div style="font-size:12px;color:#F0B45B;margin-top:10px;line-height:1.6">지금 등록된 토이 '+state.toys.length+'개는 사라져. 필요하면 먼저 백업해줘.</div>' +
     '<div class="sheet-acts"><button class="btn" data-act="close-sheet">취소</button><button class="btn primary" data-act="confirm-import">덮어쓰기</button></div><div style="height:6px"></div>'
@@ -1991,9 +2889,9 @@ async function confirmImport(){
   if (!pendingImport) return;
   const { data: raw } = pendingImport;
   const data = raw.data || raw;
-  // 기존 사진 제거
-  for (const e of await photoEntries()) await photoDel(e.id);
-  urlCache.forEach(u => URL.revokeObjectURL(u)); urlCache.clear();
+  // 기존 사진 제거 (자세 참고 사진은 남긴다)
+  for (const e of await photoEntries()) if (String(e.id).indexOf("pose:") !== 0) await photoDel(e.id);
+  Array.from(urlCache.keys()).forEach(k => { if (String(k).indexOf("pose:") !== 0) { try { URL.revokeObjectURL(urlCache.get(k)); } catch (e) {} urlCache.delete(k); } });
   state = normState(data);
   if (raw.photos) {
     for (const t of state.toys) {
@@ -2026,11 +2924,13 @@ async function confirmReset(){
   localStorage.removeItem(LS_TRY);
   localStorage.removeItem("pc.seeded");
   clearAuth();
-  state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [] };
+  state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [] };
   pickId = null;
   swReset();
   recId = null;
   sub = "collection";
+  SIM.src = ""; SIM.cur = 0; SIM.from = 0; SIM.elapsed = 0;
+  simStopAnim();
   closeSheet();
   await syncPhotoCache();
   toast("초기화했어");
@@ -2078,7 +2978,8 @@ function completeChallenge(){
   state.challenges.sort();
   refresh();
   const st = streakOf(state.challenges);
-  toast("완료! " + st + "일 연속 🔥");
+  const sq = seqCheck(true);
+  toast("완료! " + st + "일 연속 🔥" + (sq ? " · 예고 체크" : ""));
   if (navigator.vibrate) try { navigator.vibrate([14, 40, 22]); } catch (e) {}
 }
 function pickThis(id){
@@ -2125,9 +3026,71 @@ document.addEventListener("click", async (e) => {
     case "save-target": {
       const v = num($("#targetInput").value);
       if (!v || v < 1) { toast("1mm 이상으로 넣어줘"); break; }
+      if (num(state.target) !== v) { state.seq.base = +currentMaxUsed().toFixed(1) || null; state.seq.days = []; }
       state.target = v; refresh(); toast("목표를 " + v + "mm로 정했어"); break;
     }
-    case "clear-target": state.target = null; refresh(); toast("목표를 자동으로 바꿨어"); break;
+    case "clear-target": if (state.target) { state.seq.base = null; state.seq.days = []; } state.target = null; refresh(); toast("목표를 자동으로 바꿨어"); break;
+    /* ---- v1.2 · 시뮬레이터 · 예고 시퀀스 ---- */
+    case "sim-open": openSimSheet(null); break;
+    case "sim": openSimSheet("toy:" + id); break;
+    case "sim-mode": {
+      simStopAnim();
+      SIM.mode = el.getAttribute("data-val") === "max" ? "max" : "insert";
+      SIM.elapsed = 0; SIM.done = false;
+      SIM.from = simStartDia(simValue()); SIM.cur = SIM.from;
+      simRedraw();
+      break;
+    }
+    case "sim-dur": {
+      SIM.dur = +el.getAttribute("data-val") || 60;
+      $$("[data-act='sim-dur']").forEach(b => b.classList.toggle("on", +b.getAttribute("data-val") === SIM.dur));
+      break;
+    }
+    case "sim-start": simStart(); break;
+    case "sim-record": simRecord(); break;
+    case "sim-reset":
+      simStopAnim();
+      SIM.elapsed = 0; SIM.done = false;
+      SIM.from = simStartDia(simValue()); SIM.cur = SIM.from;
+      simUpdate(null, false);
+      toast("처음 지점으로 돌아왔어");
+      break;
+    case "seq-check": seqCheck(false); break;
+    case "seq-open": openSeqSheet(); break;
+    case "seq-save-target":
+      if (seqSetTarget(num($("#seqInput") ? $("#seqInput").value : 0))) closeSheet();
+      break;
+    case "seq-target": {
+      const w = (state.wishlist || []).find(x => x.id === id);
+      if (!w) break;
+      if (seqSetTarget(wishIns(w))) { closeSheet(); tab = "progress"; renderAll(); }
+      break;
+    }
+    case "seq-step": seqSetStep(+el.getAttribute("data-val")); openSeqSheet(); break;
+    case "seq-clear": seqClear(); closeSheet(); break;
+    /* ---- v1.3 · 자세 가이드 ---- */
+    case "ch-view": chView = el.getAttribute("data-val") || "today"; renderTab(); break;
+    case "pose": openPoseSheet(id); break;
+    case "pose-for": {
+      poseToyId = id || "";
+      chView = "pose"; tab = "challenge";
+      closeSheet(); renderAll();
+      const m = $("#main"); if (m) m.scrollTop = 0;
+      hydrateThumbs();
+      break;
+    }
+    case "pose-photo": posePhotoTarget = id; $("#poseFile").value = ""; $("#poseFile").click(); break;
+    case "pose-photo-del": {
+      if (!confirm("이 자세의 참고 사진을 지울까?")) break;
+      await photoDel("pose:" + id);
+      const kk = "pose:" + id;
+      if (urlCache.has(kk)) { try { URL.revokeObjectURL(urlCache.get(kk)); } catch (e) {} urlCache.delete(kk); }
+      await syncPhotoCache();
+      await posePhotoPaint(id);
+      renderTab();
+      toast("사진을 지웠어");
+      break;
+    }
     case "roll": doRoll(); break;
     case "complete": completeChallenge(); break;
     case "pick-this": pickThis(id); break;
@@ -2266,6 +3229,11 @@ document.addEventListener("click", async (e) => {
   }
 });
 document.addEventListener("input", (e) => {
+  if (e.target.id === "simManual") {
+    SIM.manual = num(e.target.value);
+    if (!SIM.running) simRetarget();
+    return;
+  }
   if (e.target.id === "q") {
     query = e.target.value;
     const main = $("#main");
@@ -2279,6 +3247,14 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", (e) => {
   if (e.target.id === "sortSel") { sortBy = e.target.value; renderTab(); }
   if (e.target.id === "sessToy") { sessToy = e.target.value; sessWarnPaint(); }
+  if (e.target.id === "poseToySel") { poseToyId = e.target.value; renderTab(); }
+  if (e.target.id === "simSrc") {
+    simStopAnim();
+    SIM.src = e.target.value || "manual";
+    SIM.elapsed = 0; SIM.done = false;
+    SIM.from = simStartDia(simValue()); SIM.cur = SIM.from;
+    simRedraw();
+  }
 });
 $("#photoFile").addEventListener("change", async (e) => {
   const f = e.target.files && e.target.files[0];
@@ -2290,6 +3266,21 @@ $("#photoFile").addEventListener("change", async (e) => {
     editPhotoRemoved = false;
     const pv = $("#pv");
     if (pv) pv.innerHTML = '<img src="' + URL.createObjectURL(blob) + '" alt="">';
+  } catch (err) { toast("사진을 읽을 수 없어"); }
+});
+$("#poseFile").addEventListener("change", async (e) => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!f || !posePhotoTarget) return;
+  try {
+    const blob = await resizeImage(f, 700);
+    await photoPut("pose:" + posePhotoTarget, blob);
+    const k = "pose:" + posePhotoTarget;
+    if (urlCache.has(k)) { try { URL.revokeObjectURL(urlCache.get(k)); } catch (er) {} urlCache.delete(k); }
+    await syncPhotoCache();
+    await posePhotoPaint(posePhotoTarget);
+    renderTab();
+    toast("참고 사진을 저장했어 — 이 기기에만");
   } catch (err) { toast("사진을 읽을 수 없어"); }
 });
 $("#importFile").addEventListener("change", async (e) => {
