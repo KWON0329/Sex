@@ -88,8 +88,8 @@ h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.02em}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 24px}
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:30;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  padding:6px 8px calc(6px + var(--safe-b));
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:6px 6px calc(6px + var(--safe-b));
   background:rgba(18,13,16,.94);border-top:1px solid var(--line);
   backdrop-filter:blur(14px);
 }
@@ -461,6 +461,68 @@ body.locked{overflow:hidden}
 .poseslot img{width:100%;height:100%;object-fit:cover}
 .posepill{display:inline-flex;gap:5px;align-items:center;font-size:10.5px;padding:3px 8px;border-radius:7px;background:rgba(244,42,68,.10);border:1px solid rgba(244,42,68,.3);color:#FFB3BF}
 
+/* ---------- anal log ---------- */
+.abtnrow{display:flex;gap:7px;margin-top:12px}
+.abtnrow .btn{padding:12px 13px;font-size:13px}
+.ahint{font-size:11px;color:var(--dim);margin-top:9px;padding:0 2px;line-height:1.6}
+.ahint b{color:#FFB3BF}
+.athumb{position:relative;flex:0 0 auto;width:92px;height:92px;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#2A1A20,#160E11);display:block}
+.athumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ablur img{filter:blur(9px) saturate(.85) brightness(.72);transform:scale(1.1);transition:filter .22s ease,transform .22s ease}
+.ablur.reveal img{filter:blur(0) saturate(1) brightness(1);transform:scale(1);transition:filter .8s ease,transform .8s ease}
+.acard{padding:13px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);margin-top:10px}
+.acard .ah{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acard .ah .tm{font-size:14px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.astars{display:inline-flex;gap:1px;align-items:center}
+.astars svg{width:13px;height:13px;display:block}
+.astrip{display:flex;gap:7px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.acard .anote{margin-top:9px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:break-word}
+.acard .ameta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:var(--dim)}
+.acard .ameta button{color:#FFB3BF;font-size:11.5px;text-decoration:underline}
+.aphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:2px}
+.aph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#2A1A20,#160E11)}
+.aphim{position:absolute;inset:0;overflow:hidden}
+.aphim img{width:100%;height:100%;object-fit:cover;display:block}
+.aphx{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(8,7,9,.82);border:1px solid var(--line2);color:#FFC6CE;font-size:14px;line-height:1;display:grid;place-items:center;z-index:2}
+.aphadd{aspect-ratio:1;border-radius:12px;border:1px dashed var(--line2);background:rgba(28,20,24,.6);color:#FFB3BF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:600}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#060506;backdrop-filter:blur(8px);padding:calc(var(--safe-t) + 12px) 12px calc(var(--safe-b) + 12px)}
+#lightbox.open{display:flex}
+.lbtop{display:flex;align-items:center;gap:6px}
+.lbcnt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.lbstage{position:relative;flex:1;min-height:0;margin-top:10px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(70% 60% at 50% 45%,#1A1014,#0A0708 78%)}
+.lbimg{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
+.lbimg img{width:100%;height:100%;object-fit:contain;display:block}
+.lbimg.ablur img{filter:blur(20px) saturate(.85) brightness(.68);transform:scale(1.04)}
+.lbimg.ablur.reveal img{filter:blur(0) saturate(1) brightness(1);transform:scale(1)}
+.lbnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:52px;border-radius:12px;background:rgba(8,7,9,.62);border:1px solid var(--line2);color:#FFC6CE;font-size:22px;display:grid;place-items:center;z-index:2}
+.lbnav.prev{left:8px}.lbnav.next{right:8px}
+.lbfoot{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.55;padding:0 2px}
+
+/* compare slider */
+#cmpwrap{position:fixed;inset:0;z-index:82;display:none;flex-direction:column;background:#060506;padding:calc(var(--safe-t) + 12px) 14px calc(var(--safe-b) + 14px)}
+#cmpwrap.open{display:flex}
+.cmphead{display:flex;align-items:center;gap:6px}
+.cmpstage{position:relative;flex:1;min-height:0;margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0B0809;touch-action:pan-y}
+.cmpimg{position:absolute;inset:0;overflow:hidden}
+.cmpimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cmpimg.ablur img{filter:blur(18px) saturate(.85) brightness(.68);transform:scale(1.08);transition:filter .22s ease,transform .22s ease}
+.cmpimg.ablur.reveal img{filter:blur(0) saturate(1) brightness(1);transform:scale(1);transition:filter .8s ease,transform .8s ease}
+.cmpdiv{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 16px rgba(244,42,68,.85);transform:translateX(-1px);pointer-events:none;z-index:3}
+.cmpdiv i{position:absolute;top:50%;left:50%;width:36px;height:36px;border-radius:50%;background:rgba(18,13,16,.94);border:1.5px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 20px rgba(244,42,68,.65)}
+.cmpdiv i:after{content:"";position:absolute;inset:0;margin:auto;width:14px;height:14px;border-left:1.6px solid #fff;border-right:1.6px solid #fff}
+.cmprange{position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:none;-webkit-appearance:none;background:transparent;margin:0;padding:0;border:0;cursor:ew-resize;z-index:4}
+.cmplab{position:absolute;top:10px;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:7px;background:rgba(8,7,9,.7);border:1px solid var(--line);color:#FFC6CE;z-index:2}
+.cmplab.l{left:10px}.cmplab.r{right:10px}
+.cmpickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.cmpick{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#2A1A20,#160E11);padding:0 0 6px;display:block}
+.cmpick .cim{display:block;aspect-ratio:1;overflow:hidden;background:#1A1014}
+.cmpick .cim img{width:100%;height:100%;object-fit:cover;display:block}
+.cmpick.on{border-color:rgba(244,42,68,.75);box-shadow:0 0 0 1px rgba(244,42,68,.35),0 0 18px -6px rgba(244,42,68,.7)}
+.cmpick .ord{position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#FF4058,#D2152E);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;z-index:2}
+.cmpick .cd{display:block;font-size:9.5px;color:var(--dim);margin-top:5px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
+
 /* ---------- toast ---------- */
 #toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translate(-50%,14px);z-index:120;
   background:rgba(26,17,20,.97);color:var(--txt);font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;
@@ -521,6 +583,10 @@ body.locked{overflow:hidden}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>
       <span>진행도</span>
     </button>
+    <button data-act="tab" data-tab="anal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="6.6" width="17.6" height="13" rx="3.2"/><circle cx="12" cy="13.1" r="3.3"/><path d="M8.6 6.6 10 4.4h4l1.4 2.2"/></svg>
+      <span>애널</span>
+    </button>
     <button data-act="tab" data-tab="challenge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.6 9l6 .8-4.4 4.2 1.1 5.9L12 17.1 6.7 19.9l1.1-5.9L3.4 9.8l6-.8L12 3.5Z"/></svg>
       <span>챌린지</span>
@@ -534,9 +600,12 @@ body.locked{overflow:hidden}
 
 <div id="sheetwrap"><div class="scrim" data-act="close-sheet"></div><div class="sheet" id="sheet"></div></div>
 <div id="toast"></div>
+<div id="lightbox"></div>
+<div id="cmpwrap"></div>
 <input type="file" id="importFile" accept="application/json,.json" class="hidden">
 <input type="file" id="photoFile" accept="image/*" class="hidden">
 <input type="file" id="poseFile" accept="image/*" class="hidden">
+<input type="file" id="analFiles" accept="image/*" multiple class="hidden">
 
 <script>
 "use strict";
@@ -577,7 +646,7 @@ const STOCK_KINDS = ["루브","콘돔","기타"];
 const LUBE_STOCK_TYPES = ["워터","실리콘","하이브리드"];
 
 /* ---------------- state ---------------- */
-let state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [] };
+let state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true, analBlur: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [], analLogs: [] };
 let tab = "collection";
 let sub = "collection";   // collection | wish | stock
 let filterType = "전체";
@@ -667,7 +736,8 @@ function save(){
       wishlist: state.wishlist || [],
       stock: state.stock || [],
       seq: state.seq || null,
-      simRuns: state.simRuns || []
+      simRuns: state.simRuns || [],
+      analLogs: state.analLogs || []
     }));
   } catch (e) { toast("저장 공간이 부족해 (사진을 줄여줘)"); }
 }
@@ -749,19 +819,40 @@ function normSimRun(r){
     seconds: Math.max(0, Math.round(num(r.seconds)))
   };
 }
+/* v1.4 — 오늘의 애널기록 (없는 백업은 빈 배열로 읽음) */
+const ANAL_PAIN = ["없음", "약간", "보통", "심함"];
+const ANAL_MAX_PHOTOS = 12;
+function normAnal(l){
+  l = l || {};
+  const at = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(String(l.at || "")) ? String(l.at) : todayStr();
+  return {
+    id: l.id || uid(),
+    at: /^\d{4}-\d{2}-\d{2}$/.test(at) ? at + "T00:00" : at,
+    toyId: String(l.toyId || "").slice(0, 80),
+    toyName: String(l.toyName || "").slice(0, 40),
+    rating: clamp(Math.round(num(l.rating)), 0, 5),
+    pain: ANAL_PAIN.includes(l.pain) ? l.pain : "",
+    tags: Array.isArray(l.tags) ? l.tags.filter(x => TAGS.includes(x)) : [],
+    note: String(l.note || "").slice(0, 400),
+    photos: Array.isArray(l.photos) ? l.photos.filter(x => typeof x === "string" && x.indexOf("anal:") === 0).slice(0, ANAL_MAX_PHOTOS) : [],
+    createdAt: l.createdAt || Date.now(),
+    updatedAt: l.updatedAt || null
+  };
+}
 function normState(d){
-  const out = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [] };
+  const out = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true, analBlur: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [], analLogs: [] };
   if (!d || typeof d !== "object") return out;
   out.toys = Array.isArray(d.toys) ? d.toys.map(normToy) : [];
   out.target = d.target == null ? null : num(d.target) || null;
   out.challenges = Array.isArray(d.challenges) ? d.challenges.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)) : [];
   out.todayPick = (d.todayPick && d.todayPick.date && d.todayPick.id) ? d.todayPick : null;
-  out.settings = Object.assign({ autoLock: true }, d.settings || {});
+  out.settings = Object.assign({ autoLock: true, analBlur: true }, d.settings || {});
   out.sessions = Array.isArray(d.sessions) ? d.sessions.map(normSession).slice(0, 200) : [];
   out.wishlist = Array.isArray(d.wishlist) ? d.wishlist.map(normWish) : [];
   out.stock = Array.isArray(d.stock) ? d.stock.map(normStock) : [];
   out.seq = normSeq(d.seq);
   out.simRuns = Array.isArray(d.simRuns) ? d.simRuns.map(normSimRun).slice(0, 80) : [];
+  out.analLogs = Array.isArray(d.analLogs) ? d.analLogs.map(normAnal).sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 500) : [];
   return out;
 }
 function load(){
@@ -1268,17 +1359,20 @@ function doRecRoll(){
 }
 
 /* ---------------- shell ---------------- */
-const TITLES = { collection: ["컬렉션","personal collection"], progress: ["진행도","size progress"], challenge: ["챌린지","daily challenge"], settings: ["설정","settings"] };
+const TITLES = { collection: ["컬렉션","personal collection"], progress: ["진행도","size progress"], anal: ["애널 기록","anal log"], challenge: ["챌린지","daily challenge"], settings: ["설정","settings"] };
 function renderShell(){
   const t = TITLES[tab] || TITLES.collection;
   $("#pageTitle").textContent = t[0];
   $("#pageSub").textContent = t[1];
   $$("#tabbar button").forEach(b => b.classList.toggle("on", b.getAttribute("data-tab") === tab));
   const fab = $("#fab");
-  fab.classList.toggle("hidden", tab !== "collection");
-  const fAct = sub === "wish" ? "add-wish" : sub === "stock" ? "add-stock" : "add";
+  fab.classList.toggle("hidden", !(tab === "collection" || tab === "anal"));
+  let fAct = "add", fLabel = "토이 추가";
+  if (tab === "anal") { fAct = "anal-add"; fLabel = "애널 기록 추가"; }
+  else if (sub === "wish") { fAct = "add-wish"; fLabel = "구매 후보 추가"; }
+  else if (sub === "stock") { fAct = "add-stock"; fLabel = "소모품 추가"; }
   fab.setAttribute("data-act", fAct);
-  fab.setAttribute("aria-label", sub === "wish" ? "구매 후보 추가" : sub === "stock" ? "소모품 추가" : "토이 추가");
+  fab.setAttribute("aria-label", fLabel);
 }
 function renderAll(){ renderShell(); renderTab(); }
 
@@ -2414,6 +2508,7 @@ function renderSettings(){
     '<div class="kv"><span>소모품</span><b>'+(state.stock||[]).length+'종</b></div>' +
     '<div class="kv"><span>예고 체크</span><b>'+(state.seq.days||[]).length+'일 · '+simFmt(seqInfo().tgt)+'mm 목표</b></div>' +
     '<div class="kv"><span>시뮬 기록</span><b>'+(state.simRuns||[]).length+'건</b></div>' +
+    '<div class="kv"><span>애널 기록</span><b>'+(state.analLogs||[]).length+'건 · '+analIdbCount()+'장</b></div>' +
     '<div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:11px"><span>데이터 용량</span><b>'+kb+' KB</b></div>' +
   '</div><div class="dim" style="font-size:11.5px;margin-top:8px;padding:0 4px;line-height:1.6">기록은 localStorage, 사진은 IndexedDB에만 저장돼. 서버로 보내지 않고, 이 브라우저 데이터를 지우면 같이 사라져.</div></div>';
 
@@ -2421,9 +2516,363 @@ function renderSettings(){
     '<div class="li tap" data-act="reset"><div class="ic" style="color:#FDA4AF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></div><div class="tx"><b style="color:#FDA4AF">전체 초기화</b><span>토이·사진·챌린지·비밀번호 모두 삭제</span></div><span class="go">›</span></div>' +
   '</div></div>';
 
-  html += '<div class="foot">personal-collection · 기기 브라우저 전용<br>v1.3</div>';
+  html += '<div class="foot">personal-collection · 기기 브라우저 전용<br>v1.4</div>';
   return html;
 }
+
+/* ============================================================
+   오늘의 애널기록 · 블러 리빌 · 비포/애프터 비교
+   사진은 IndexedDB(anal:<uid>)에만, 기록은 localStorage에만.
+   ============================================================ */
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+let analDraft = null;            // { id, photos:[{key,blob,url,isNew}], removed:[] }
+let analRating = 0, analPain = "", analTags = [];
+let analRevealed = new Set();    // 이번 세션에서 흐림이 걷힌 사진 키
+let skipClickUntil = 0;          // 길게 누르기 직후의 클릭 무시
+let rv = null, swipe = null;
+let lbLogId = "", lbList = [], lbIdx = 0;
+let cmpSel = [], cmpA = "", cmpB = "", cmpPos = 50;
+
+function analBlurOn(){ return state.settings.analBlur !== false; }
+function analAtParts(at){
+  const s = String(at || "");
+  const parts = s.split("T");
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(parts[0]) ? parts[0] : todayStr();
+  const time = (parts[1] || "").slice(0, 5);
+  const dt = dateFromIso(day);
+  const wd = isNaN(dt.getTime()) ? "" : WEEKDAYS[dt.getDay()];
+  return { day, time, label: fmtDay(day) + (wd ? " (" + wd + ")" : ""), full: fmtDay(day) + (wd ? " (" + wd + ")" : "") + (time ? " " + time : "") };
+}
+function analAllPhotos(){
+  const out = [];
+  (state.analLogs || []).forEach(l => (l.photos || []).forEach(k => out.push({ key: k, log: l })));
+  return out;
+}
+function analLogOfPhoto(key){ return (state.analLogs || []).find(l => (l.photos || []).indexOf(key) >= 0) || null; }
+function analBlurCls(key){ return (analBlurOn() && !analRevealed.has(key)) ? " ablur" : ""; }
+function analStarsHTML(n){
+  return '<span class="astars" aria-label="만족도 ' + (n || 0) + '점">' + [1,2,3,4,5].map(i =>
+    '<svg viewBox="0 0 24 24" fill="' + (i <= (n||0) ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="color:' + (i <= (n||0) ? "#F5C15B" : "#4A3038") + '"><path d="M12 3.6 14.5 9l5.7.8-4.1 4 1 5.6-5.1-2.7L6.9 19.4l1-5.6-4.1-4L9.5 9 12 3.6Z"/></svg>'
+  ).join("") + '</span>';
+}
+function analThumbHTML(l, key, i){
+  return '<button class="athumb' + analBlurCls(key) + '" data-photo="' + key + '" data-reveal data-rkey="' + key +
+    '" data-act="anal-view" data-id="' + l.id + '" data-n="' + i + '" aria-label="사진 ' + (i+1) + ' 크게 보기"></button>';
+}
+function analCardHTML(l){
+  const p = analAtParts(l.at);
+  const photos = l.photos || [];
+  const thumbs = photos.map((k, i) => analThumbHTML(l, k, i)).join("");
+  const pain = ANAL_PAIN.includes(l.pain) && l.pain
+    ? '<span class="badge" style="color:' + (l.pain === "없음" ? "#6EE7B7" : l.pain === "심함" ? "#FDA4AF" : "#FCD34D") + '">통증 ' + l.pain + '</span>' : "";
+  const tags = (l.tags || []).map(x => '<span class="tag">' + esc(x) + '</span>').join("");
+  return '<article class="acard">' +
+    '<div class="ah"><span class="tm">' + (p.time || "--:--") + '</span>' +
+      (l.rating ? analStarsHTML(l.rating) : '<span class="dim" style="font-size:11.5px">만족도 미기록</span>') + pain +
+      '<div class="spacer"></div><button class="mini" data-act="anal-edit" data-id="' + l.id + '">수정</button></div>' +
+    ((l.toyName || tags) ? '<div class="badges" style="margin-top:7px">' +
+      (l.toyName ? '<span class="badge" style="color:#FFB3BF;border-color:rgba(244,42,68,.45)">' + esc(l.toyName) + '</span>' : '') + tags + '</div>' : '') +
+    (thumbs ? '<div class="astrip">' + thumbs + '</div>' : '') +
+    (l.note ? '<div class="anote">' + esc(l.note) + '</div>' : '') +
+    '<div class="ameta"><span>' + (photos.length ? "사진 " + photos.length + "장" : "사진 없음") + '</span>' +
+      (photos.length > 1 ? '<button data-act="anal-compare-log" data-id="' + l.id + '">이 기록 사진 비교</button>' : '') + '</div>' +
+  '</article>';
+}
+function renderAnal(){
+  const logs = (state.analLogs || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const today = logs.filter(l => String(l.at).slice(0, 10) === todayStr());
+  const photoN = analAllPhotos().length;
+  const rated = logs.filter(l => l.rating > 0);
+  const avg = rated.length ? rated.reduce((s, l) => s + l.rating, 0) / rated.length : 0;
+  let html = '<div class="hero" style="padding:15px;margin-top:4px">' +
+    '<div class="lbl">오늘의 애널기록</div>' +
+    '<div class="big"><span class="num">' + today.length + '</span><span class="unit">건</span>' +
+      '<span class="of">' + (today.length ? "마지막 " + analAtParts(today[0].at).time : "아직 기록 없음") + '</span></div>' +
+    '<div class="scale"><span>전체 ' + logs.length + '건 · 사진 ' + photoN + '장</span><span>' + (avg ? "평균 만족도 " + avg.toFixed(1) : "만족도 기록 전") + '</span></div></div>';
+  html += '<div class="abtnrow"><button class="btn primary" style="flex:1" data-act="anal-add">오늘 기록 추가</button>' +
+    '<button class="btn' + (analBlurOn() ? " on" : "") + '" data-act="anal-blur" style="flex:0 0 auto">' + (analBlurOn() ? "흐림 ON" : "흐림 OFF") + '</button>' +
+    '<button class="btn" data-act="anal-compare"' + (photoN > 1 ? '' : ' disabled') + ' style="flex:0 0 auto">비교</button></div>';
+  if (analBlurOn() && photoN) html += '<div class="ahint">사진은 흐려 있어. <b>길게 누르면</b> 천천히 선명해지고, 짧게 누르면 크게 볼 수 있어.</div>';
+  if (!logs.length) {
+    html += '<div class="empty" style="margin-top:16px"><strong>아직 애널기록이 없어</strong>오늘의 애널 기록을 사진과 함께 남겨봐.<br>사진은 이 기기에만 저장되고 서버로 안 가.<br><span style="color:#8A6A72;font-size:12px">위 버튼 또는 오른쪽 아래 <b style="color:#C4AFB3">+</b></span></div>';
+  } else {
+    let curDay = "";
+    for (const l of logs) {
+      const d = String(l.at).slice(0, 10);
+      if (d !== curDay) {
+        curDay = d;
+        const cnt = logs.filter(x => String(x.at).slice(0, 10) === d).length;
+        html += '<div class="sect-head" style="margin-top:18px"><h2>' + analAtParts(l.at).label + '</h2><span class="note">' + cnt + '건</span></div>';
+      }
+      html += analCardHTML(l);
+    }
+  }
+  html += '<div class="foot">기록은 localStorage · 사진은 IndexedDB에만 저장돼<br>서버로 보내지 않아</div><div style="height:56px"></div>';
+  return html;
+}
+
+/* ---- editor ---- */
+function openAnalEditor(id){
+  const l = id ? (state.analLogs || []).find(x => x.id === id) : null;
+  const now = new Date();
+  const dp = l && l.at ? analAtParts(l.at) : { day: todayStr(), time: pad2(now.getHours()) + ":" + pad2(now.getMinutes()) };
+  analDraft = { id: l ? l.id : null, photos: (l && l.photos ? l.photos : []).map(k => ({ key: k, isNew: false })), removed: [] };
+  analRating = l ? (l.rating || 0) : 0;
+  analPain = l && ANAL_PAIN.includes(l.pain) ? l.pain : "";
+  analTags = l && Array.isArray(l.tags) ? l.tags.filter(x => TAGS.includes(x)) : [];
+  const toySel = l ? (l.toyId || (l.toyName ? "__custom" : "")) : "";
+  const customName = l && !l.toyId ? (l.toyName || "") : "";
+  const toyOpts = '<option value="">선택 안 함</option>' +
+    state.toys.map(t => '<option value="' + t.id + '"' + (toySel === t.id ? " selected" : "") + '>' + esc(t.name) + '</option>').join("") +
+    '<option value="__custom"' + (toySel === "__custom" ? " selected" : "") + '>직접 입력</option>';
+  const html =
+    '<h3>' + (l ? "기록 수정" : "오늘의 애널 기록") + '</h3>' +
+    '<div class="lead">' + (l ? "값을 바꾸고 저장하면 바로 반영돼." : "사진·사용한 토이·만족감을 남겨. 사진은 이 기기에만 저장돼.") + '</div>' +
+    '<div class="field"><label>날짜 · 시간</label><div class="f3" style="grid-template-columns:1.4fr 1fr">' +
+      '<input id="aDate" type="date" value="' + dp.day + '" aria-label="날짜">' +
+      '<input id="aTime" type="time" value="' + dp.time + '" aria-label="시간">' +
+    '</div><div class="hint">기본값은 오늘 · 지금 시각이야. 나중에 적어도 날짜를 바꾸면 돼.</div></div>' +
+    '<div class="field"><label>사진 <span class="dim" style="font-weight:400">최대 ' + ANAL_MAX_PHOTOS + '장</span></label>' +
+      '<div class="aphotos" id="analPhotoGrid"></div>' +
+      '<div class="hint">여러 장 한 번에 고를 수 있어. 길게 누르면 흐림이 걷혀.</div></div>' +
+    '<div class="field"><label>사용 토이</label><select id="aToy">' + toyOpts + '</select>' +
+      '<input id="aToyCustom" maxlength="40" placeholder="이름 직접 입력" class="' + (toySel === "__custom" ? "" : "hidden") + '" style="margin-top:7px" value="' + esc(customName) + '"></div>' +
+    '<div class="field"><label>만족도</label><div class="rate-input" id="aRateRow">' + [1,2,3,4,5].map(n =>
+      '<button data-act="anal-rate" data-n="' + n + '" class="' + (n <= analRating ? "on" : "") + '" aria-label="' + n + '점"><svg width="24" height="24" viewBox="0 0 24 24" fill="' + (n <= analRating ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.6 14.5 9l5.7.8-4.1 4 1 5.6-5.1-2.7L6.9 19.4l1-5.6-4.1-4L9.5 9 12 3.6Z"/></svg></button>'
+    ).join("") + '</div></div>' +
+    '<div class="field"><label>통증 정도</label><div class="chips wrap">' + ANAL_PAIN.map(x =>
+      '<button class="chip sm ' + (analPain === x ? "on" : "") + '" data-act="anal-pain" data-val="' + x + '">' + x + '</button>').join("") + '</div></div>' +
+    '<div class="field"><label>감각 태그</label><div class="chips wrap">' + TAGS.map(x =>
+      '<button class="chip sm ' + (analTags.includes(x) ? "on" : "") + '" data-act="anal-tag" data-val="' + x + '">' + x + '</button>').join("") + '</div></div>' +
+    '<div class="field"><label>메모</label><textarea id="aNote" maxlength="400" placeholder="짧게 (선택)">' + esc(l ? l.note : "") + '</textarea></div>' +
+    '<div class="sheet-acts">' + (l ? '<button class="btn danger" data-act="anal-del" data-id="' + l.id + '" style="flex:0 0 auto;padding:12px 14px">삭제</button>' : '') +
+      '<button class="btn" data-act="close-sheet">취소</button><button class="btn primary" data-act="anal-save">저장</button></div>' +
+    '<div style="height:6px"></div>';
+  openSheet(html);
+  paintAnalPhotos();
+}
+async function paintAnalPhotos(){
+  const box = $("#analPhotoGrid");
+  if (!box || !analDraft) return;
+  const n = analDraft.photos.length;
+  box.innerHTML = analDraft.photos.map((p, i) =>
+    '<div class="aph"><div class="aphim' + analBlurCls(p.key) + '" data-reveal data-rkey="' + p.key + '" data-idx="' + i + '"></div>' +
+    '<button class="aphx" data-act="anal-photo-del" data-idx="' + i + '" aria-label="사진 빼기">×</button></div>'
+  ).join("") + (n < ANAL_MAX_PHOTOS
+    ? '<button class="aphadd" data-act="anal-pick"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>사진 추가</span></button>' : "");
+  for (let i = 0; i < n; i++) {
+    const p = analDraft.photos[i];
+    const u = p.isNew ? (p.url || null) : await photoURL(p.key);
+    const el = box.querySelector('.aphim[data-idx="' + i + '"]');
+    if (el && u) el.innerHTML = '<img src="' + u + '" alt="">';
+  }
+}
+async function saveAnalLog(){
+  if (!analDraft) return;
+  const day = $("#aDate") ? $("#aDate").value : "";
+  const tm = $("#aTime") ? $("#aTime").value : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { toast("날짜를 골라줘"); return; }
+  const at = day + "T" + (/^\d{2}:\d{2}$/.test(tm) ? tm : "00:00");
+  const sel = $("#aToy") ? $("#aToy").value : "";
+  let toyId = "", toyName = "";
+  if (sel === "__custom") toyName = ($("#aToyCustom") ? $("#aToyCustom").value : "").trim().slice(0, 40);
+  else if (sel) { const t = state.toys.find(x => x.id === sel); if (t) { toyId = t.id; toyName = t.name; } }
+  const keep = [];
+  for (const p of analDraft.photos) {
+    if (p.isNew && p.blob) { try { await photoPut(p.key, p.blob); } catch (e) { toast("사진 저장에 실패했어"); } }
+    keep.push(p.key);
+  }
+  for (const k of analDraft.removed) { await photoDel(k); urlCache.delete(k); analRevealed.delete(k); }
+  const data = {
+    at, toyId, toyName,
+    rating: clamp(Math.round(analRating), 0, 5),
+    pain: ANAL_PAIN.includes(analPain) ? analPain : "",
+    tags: analTags.slice(),
+    note: ($("#aNote") ? $("#aNote").value : "").trim().slice(0, 400),
+    photos: keep
+  };
+  if (analDraft.id) {
+    const l = (state.analLogs || []).find(x => x.id === analDraft.id);
+    if (l) Object.assign(l, data, { updatedAt: Date.now() });
+  } else {
+    if (!state.analLogs) state.analLogs = [];
+    state.analLogs.push(Object.assign({ id: uid(), createdAt: Date.now(), updatedAt: null }, data));
+  }
+  state.analLogs.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const added = !analDraft.id, pn = keep.length;
+  analDraft.photos.forEach(p => { if (p.isNew && p.url) { try { URL.revokeObjectURL(p.url); } catch (e) {} } });
+  analDraft = null;
+  closeSheet();
+  await syncPhotoCache();
+  refresh();
+  toast((added ? "기록했어" : "수정했어") + " · 사진 " + pn + "장");
+  if (navigator.vibrate) try { navigator.vibrate(14); } catch (e) {}
+}
+async function deleteAnalLog(id){
+  const l = (state.analLogs || []).find(x => x.id === id);
+  if (!l) return;
+  const n = (l.photos || []).length;
+  if (!confirm("이 기록" + (n ? "과 사진 " + n + "장" : "") + "을 지울까? 되돌릴 수 없어.")) return;
+  for (const k of l.photos || []) { await photoDel(k); urlCache.delete(k); analRevealed.delete(k); }
+  state.analLogs = (state.analLogs || []).filter(x => x.id !== id);
+  analDraft = null;
+  closeSheet();
+  await syncPhotoCache();
+  refresh();
+  toast("기록을 지웠어");
+}
+
+/* ---- lightbox (크게 보기 + 블러 리빌) ---- */
+function openAnalViewer(logId, n){
+  const l = (state.analLogs || []).find(x => x.id === logId);
+  if (!l || !l.photos || !l.photos.length) return;
+  lbLogId = l.id; lbList = l.photos.slice(); lbIdx = clamp(n || 0, 0, lbList.length - 1);
+  paintLightbox();
+  $("#lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeAnalViewer(){
+  $("#lightbox").classList.remove("open");
+  $("#lightbox").innerHTML = "";
+  lbList = [];
+  if (!$("#cmpwrap").classList.contains("open")) document.body.style.overflow = "";
+}
+function navLightbox(d){
+  if (lbList.length < 2) return;
+  lbIdx = (lbIdx + d + lbList.length) % lbList.length;
+  paintLightbox();
+}
+function paintLightbox(){
+  const log = (state.analLogs || []).find(x => x.id === lbLogId);
+  const key = lbList[lbIdx];
+  if (!key) return;
+  const p = log ? analAtParts(log.at) : { full: "" };
+  const on = analBlurOn() && !analRevealed.has(key);
+  const many = analAllPhotos().length > 1;
+  $("#lightbox").innerHTML =
+    '<div class="lbtop"><span class="lbcnt">' + (lbIdx + 1) + " / " + lbList.length + '</span><div class="spacer"></div>' +
+      '<button class="mini ' + (analBlurOn() ? "on" : "") + '" data-act="anal-blur">' + (analBlurOn() ? "흐림 ON" : "흐림 OFF") + '</button>' +
+      (many ? '<button class="mini" data-act="anal-compare" data-key="' + key + '">비교</button>' : '') +
+      '<button class="iconbtn" data-act="anal-lb-close" aria-label="닫기"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+    '<div class="lbstage" id="lbstage">' +
+      '<div class="lbimg' + (on ? " ablur" : "") + '" id="lbimg" data-reveal data-rkey="' + key + '"></div>' +
+      (lbList.length > 1 ? '<button class="lbnav prev" data-act="anal-lb-nav" data-n="-1" aria-label="이전 사진">‹</button><button class="lbnav next" data-act="anal-lb-nav" data-n="1" aria-label="다음 사진">›</button>' : '') +
+    '</div>' +
+    '<div class="lbfoot">' + esc(p.full) + (log && log.toyName ? " · " + esc(log.toyName) : "") + (log && log.rating ? " · " + log.rating + "점" : "") +
+      '<div class="dim" style="font-size:11px;margin-top:4px">' + (analBlurOn() ? "길게 누르면 선명해져" : "흐림 꺼짐") + (many ? " · 비교로 두 장을 겹쳐볼 수 있어" : "") + '</div></div>';
+  photoURL(key).then(u => {
+    const el = $("#lbimg");
+    if (el) el.innerHTML = u ? '<img src="' + u + '" alt="">' : '<span class="dim" style="font-size:12px">사진을 불러올 수 없어</span>';
+  });
+}
+
+/* ---- 비포 / 애프터 비교 슬라이더 ---- */
+function openAnalCompare(preKey){
+  if (analAllPhotos().length < 2) { toast("사진이 2장 이상 있어야 비교할 수 있어"); return; }
+  if ($("#lightbox").classList.contains("open")) closeAnalViewer();
+  cmpSel = preKey ? [preKey] : [];
+  paintComparePicker();
+}
+function paintComparePicker(){
+  const tiles = analAllPhotos().map(({ key, log }) => {
+    const p = analAtParts(log.at);
+    const sel = cmpSel.indexOf(key);
+    return '<button class="cmpick' + (sel >= 0 ? " on" : "") + '" data-act="cmp-pick" data-key="' + key + '">' +
+      '<span class="cim' + analBlurCls(key) + '" data-photo="' + key + '" data-reveal data-rkey="' + key + '"></span>' +
+      (sel >= 0 ? '<i class="ord">' + (sel + 1) + '</i>' : '') +
+      '<span class="cd">' + p.label + " " + p.time + '</span></button>';
+  }).join("");
+  openSheet('<h3>비포 · 애프터 고르기</h3><div class="lead">사진 두 장을 차례로 골라. 먼저 고른 사진이 <b style="color:#FFB3BF">비포</b>야.</div>' +
+    '<div class="cmpickgrid">' + tiles + '</div>' +
+    '<div class="sheet-acts"><button class="btn" data-act="close-sheet">취소</button>' +
+      '<button class="btn primary" data-act="cmp-go"' + (cmpSel.length === 2 ? '' : ' disabled') + '>비교하기' + (cmpSel.length === 2 ? "" : " (" + cmpSel.length + "/2)") + '</button></div><div style="height:6px"></div>');
+}
+function showCompare(a, b){
+  if (!a || !b) return;
+  cmpA = a; cmpB = b; cmpPos = 50;
+  const bl = analBlurOn() ? " ablur" : "";
+  closeSheet();
+  $("#lightbox").classList.remove("open");
+  $("#cmpwrap").innerHTML =
+    '<div class="cmphead"><span class="lbcnt">비포 · 애프터</span><div class="spacer"></div>' +
+      '<button class="mini ' + (analBlurOn() ? "on" : "") + '" data-act="anal-blur">' + (analBlurOn() ? "흐림 ON" : "흐림 OFF") + '</button>' +
+      '<button class="mini" data-act="cmp-swap">순서 바꾸기</button>' +
+      '<button class="iconbtn" data-act="cmp-close" aria-label="닫기"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+    '<div class="cmpstage" id="cmpStage">' +
+      '<div class="cmpimg a' + bl + '" id="cmpA" data-reveal data-rgroup="cmp"></div>' +
+      '<div class="cmpimg b' + bl + '" id="cmpB" data-reveal data-rgroup="cmp" style="clip-path:inset(0 0 0 50%)"></div>' +
+      '<div class="cmpdiv" id="cmpDiv" style="left:50%"><i></i></div>' +
+      '<span class="cmplab l">비포</span><span class="cmplab r">애프터</span>' +
+      '<input class="cmprange" id="cmpRange" type="range" min="0" max="100" step="1" value="50" aria-label="비교 위치">' +
+    '</div>' +
+    '<div class="lbfoot" id="cmpFoot"></div>';
+  $("#cmpwrap").classList.add("open");
+  document.body.style.overflow = "hidden";
+  const la = analLogOfPhoto(a), lb = analLogOfPhoto(b);
+  const pa = la ? analAtParts(la.at) : { full: "" }, pb = lb ? analAtParts(lb.at) : { full: "" };
+  $("#cmpFoot").innerHTML = '<div><b style="color:#FFB3BF">비포</b> ' + esc(pa.full) + '</div>' +
+    '<div style="margin-top:3px"><b style="color:#FFB3BF">애프터</b> ' + esc(pb.full) + '</div>' +
+    '<div class="dim" style="font-size:11px;margin-top:5px">좌우로 밀어서 겹친 부분을 바꿔봐' + (analBlurOn() ? " · 길게 누르면 흐림이 걷혀" : "") + '</div>';
+  paintCompare();
+}
+async function paintCompare(){
+  const ua = await photoURL(cmpA), ub = await photoURL(cmpB);
+  const A = $("#cmpA"), B = $("#cmpB");
+  if (A) { A.innerHTML = ua ? '<img src="' + ua + '" alt="">' : ""; A.classList.toggle("ablur", analBlurOn()); A.classList.toggle("reveal", !analBlurOn()); }
+  if (B) { B.innerHTML = ub ? '<img src="' + ub + '" alt="">' : ""; B.classList.toggle("ablur", analBlurOn()); B.classList.toggle("reveal", !analBlurOn()); }
+  setCmpPos(cmpPos);
+}
+function setCmpPos(v){
+  cmpPos = clamp(v, 0, 100);
+  const b = $("#cmpB"), d = $("#cmpDiv");
+  if (b) b.style.clipPath = "inset(0 0 0 " + cmpPos + "%)";
+  if (d) d.style.left = cmpPos + "%";
+}
+function closeCompare(){
+  $("#cmpwrap").classList.remove("open");
+  $("#cmpwrap").innerHTML = "";
+  if (!$("#lightbox").classList.contains("open")) document.body.style.overflow = "";
+}
+function toggleAnalBlur(){
+  state.settings.analBlur = !analBlurOn();
+  if (analBlurOn()) analRevealed.clear();
+  save();
+  renderTab();
+  if ($("#lightbox").classList.contains("open")) paintLightbox();
+  if ($("#cmpwrap").classList.contains("open")) showCompare(cmpA, cmpB);
+  else if (analDraft && $("#sheetwrap").classList.contains("open")) paintAnalPhotos();
+  else if ($(".cmpickgrid")) paintComparePicker();
+  toast(analBlurOn() ? "사진을 흐리게 가렸어 — 길게 누르면 선명해져" : "흐림을 껐어");
+}
+
+/* ---- 길게 눌러 블러 걷기 + 좌우 스와이프 ---- */
+document.addEventListener("pointerdown", (e) => {
+  let el = e.target.closest("[data-reveal]");
+  // 비교 화면은 슬라이더(input)가 위를 덮으므로 스테이지 터치를 양쪽 사진 리빌로 본다
+  if (!el && e.target.closest("#cmpStage")) el = $("#cmpA");
+  if (el && analBlurOn()) {
+    const group = el.getAttribute("data-rgroup");
+    const targets = group ? $$('[data-rgroup="' + group + '"]') : [el];
+    const key = el.getAttribute("data-rkey") || "";
+    targets.forEach(t => t.classList.add("reveal"));
+    rv = { targets: targets, key: key, start: Date.now(), done: false };
+    setTimeout(() => { if (rv && rv.targets === targets) { rv.done = true; if (key) analRevealed.add(key); } }, 780);
+  }
+  if (e.target.closest("#lbstage")) swipe = { x: e.clientX, t: Date.now() };
+}, true);
+document.addEventListener("pointerup", (e) => {
+  if (rv) {
+    const r = rv; rv = null;
+    if (!r.done) r.targets.forEach(t => t.classList.remove("reveal"));
+    if (Date.now() - r.start > 320) skipClickUntil = Date.now() + 500;
+  }
+  if (swipe) {
+    const s = swipe; swipe = null;
+    const dx = e.clientX - s.x;
+    if (Math.abs(dx) > 46 && Date.now() - s.t < 650 && $("#lbstage")) navLightbox(dx < 0 ? 1 : -1);
+  }
+});
+document.addEventListener("pointercancel", () => { if (rv) { rv.targets.forEach(t => t.classList.remove("reveal")); rv = null; } swipe = null; });
 
 /* ---------------- render dispatcher ---------------- */
 function renderTab(){
@@ -2431,6 +2880,7 @@ function renderTab(){
   let html = "";
   if (tab === "collection") html = sub === "wish" ? renderWishlist() : sub === "stock" ? renderStock() : renderCollection();
   else if (tab === "progress") html = renderProgress();
+  else if (tab === "anal") html = renderAnal();
   else if (tab === "challenge") html = renderChallenge();
   else html = renderSettings();
   main.innerHTML = html;
@@ -2448,8 +2898,9 @@ function refresh(){ save(); renderAll(); }
 /* photo count helper (cached) */
 let photoCache = new Set();
 async function syncPhotoCache(){ photoCache = new Set((await photoEntries()).map(e => e.id)); }
-function photoCacheCount(){ return Array.from(photoCache).filter(id => String(id).indexOf("pose:") !== 0).length; }
+function photoCacheCount(){ return Array.from(photoCache).filter(id => String(id).indexOf("pose:") !== 0 && String(id).indexOf("anal:") !== 0).length; }
 function posePhotoCount(){ return Array.from(photoCache).filter(id => String(id).indexOf("pose:") === 0).length; }
+function analIdbCount(){ return Array.from(photoCache).filter(id => String(id).indexOf("anal:") === 0).length; }
 
 /* ---------------- sheet ---------------- */
 let sheetToyId = null;
@@ -2466,6 +2917,7 @@ function closeSheet(){
   $("#sheet").innerHTML = "";
   document.body.style.overflow = "";
   sheetToyId = null;
+  analDraft = null;
 }
 
 /* ---- editor ---- */
@@ -2842,9 +3294,11 @@ async function exportData(withPhotos){
       toys: state.toys, target: state.target, challenges: state.challenges,
       todayPick: state.todayPick || null, settings: state.settings,
       sessions: state.sessions || [], wishlist: state.wishlist || [], stock: state.stock || [],
-      seq: state.seq || null, simRuns: state.simRuns || []
+      seq: state.seq || null, simRuns: state.simRuns || [],
+      analLogs: state.analLogs || []
     },
-    photos: null
+    photos: null,
+    analPhotos: null
   };
   if (withPhotos) {
     const map = {};
@@ -2859,6 +3313,19 @@ async function exportData(withPhotos){
       });
     }
     payload.photos = map;
+    const amap = {};
+    for (const l of state.analLogs || []) {
+      for (const k of l.photos || []) {
+        const blob = await photoGet(k);
+        if (!blob) continue;
+        amap[k] = await new Promise(res => {
+          const fr = new FileReader();
+          fr.onload = () => res({ type: blob.type || "image/jpeg", data: String(fr.result) });
+          fr.readAsDataURL(blob);
+        });
+      }
+    }
+    payload.analPhotos = amap;
   }
   const stamp = todayStr();
   download("collection-backup-" + stamp + (withPhotos ? "-full" : "-lite") + ".json", JSON.stringify(payload));
@@ -2872,6 +3339,7 @@ async function importData(file){
   if (!data || !Array.isArray(data.toys)) { toast("이 앱의 백업 파일이 아니야"); return; }
   const n = data.toys.length;
   const hasPhotos = d.photos && typeof d.photos === "object";
+  const hasAnalPhotos = d.analPhotos && typeof d.analPhotos === "object";
   openSheet(
     '<h3>백업 불러오기</h3><div class="lead">지금 데이터를 지우고 이 파일로 바꿔.</div>' +
     '<div class="card" style="padding:12px 14px;font-size:13px"><div class="kv"><span>토이</span><b>'+n+'개</b></div>' +
@@ -2879,7 +3347,8 @@ async function importData(file){
     '<div class="kv"><span>세션 기록</span><b>'+((data.sessions||[]).length)+'건</b></div>' +
     '<div class="kv"><span>위시·소모품</span><b>'+((data.wishlist||[]).length)+' · '+((data.stock||[]).length)+'</b></div>' +
     '<div class="kv"><span>예고·시올</span><b>'+(((data.seq&&data.seq.days)?data.seq.days.length:0))+'일 · '+((data.simRuns||[]).length)+'건</b></div>' +
-    '<div class="kv"><span>사진</span><b>'+(hasPhotos?Object.keys(d.photos).length+"장":"없음")+'</b></div></div>' +
+    '<div class="kv"><span>애널 기록</span><b>'+((data.analLogs||[]).length)+'건 · '+(hasAnalPhotos?Object.keys(d.analPhotos).length+"장":"사진 없음")+'</b></div>' +
+    '<div class="kv"><span>토이 사진</span><b>'+(hasPhotos?Object.keys(d.photos).length+"장":"없음")+'</b></div></div>' +
     '<div style="font-size:12px;color:#F0B45B;margin-top:10px;line-height:1.6">지금 등록된 토이 '+state.toys.length+'개는 사라져. 필요하면 먼저 백업해줘.</div>' +
     '<div class="sheet-acts"><button class="btn" data-act="close-sheet">취소</button><button class="btn primary" data-act="confirm-import">덮어쓰기</button></div><div style="height:6px"></div>'
   );
@@ -2905,6 +3374,19 @@ async function confirmImport(){
       } catch (e) {}
     }
   }
+  if (raw.analPhotos) {
+    for (const k of Object.keys(raw.analPhotos)) {
+      const p = raw.analPhotos[k];
+      if (!p || !p.data || String(k).indexOf("anal:") !== 0) continue;
+      try { await photoPut(k, await (await fetch(p.data)).blob()); } catch (e) {}
+    }
+  }
+  // 사진 없는 백업(라이트)을 불러오면 남은 참조를 정리한다
+  for (const l of state.analLogs || []) {
+    const keep = [];
+    for (const k of l.photos || []) if (await photoGet(k)) keep.push(k);
+    l.photos = keep;
+  }
   pendingImport = null;
   closeSheet();
   await syncPhotoCache();
@@ -2914,7 +3396,7 @@ async function confirmImport(){
 async function resetAll(){
   openSheet(
     '<h3>전체 초기화</h3><div class="lead">이 브라우저의 모든 기록을 지워.</div>' +
-    '<div class="card" style="padding:12px 14px;font-size:13px;color:#FDA4AF">토이 '+state.toys.length+'개 · 사진 '+photoCacheCount()+'장 · 챌린지 '+state.challenges.length+'일 · 세션 '+(state.sessions||[]).length+'건 · 위시 '+(state.wishlist||[]).length+' · 재고 '+(state.stock||[]).length+'종 · 비밀번호까지 전부 삭제되고 되돌릴 수 없어.</div>' +
+    '<div class="card" style="padding:12px 14px;font-size:13px;color:#FDA4AF">토이 '+state.toys.length+'개 · 사진 '+photoCacheCount()+'장 · 챌린지 '+state.challenges.length+'일 · 세션 '+(state.sessions||[]).length+'건 · 위시 '+(state.wishlist||[]).length+' · 재고 '+(state.stock||[]).length+'종 · 애널 기록 '+(state.analLogs||[]).length+'건('+analIdbCount()+'장) · 비밀번호까지 전부 삭제되고 되돌릴 수 없어.</div>' +
     '<div class="sheet-acts"><button class="btn" data-act="close-sheet">취소</button><button class="btn danger" data-act="confirm-reset">모두 삭제</button></div><div style="height:6px"></div>'
   );
 }
@@ -2925,8 +3407,13 @@ async function confirmReset(){
   localStorage.removeItem(LS_TRY);
   localStorage.removeItem("pc.seeded");
   clearAuth();
-  state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [] };
+  state = { version: 2, toys: [], target: null, challenges: [], todayPick: null, settings: { autoLock: true, analBlur: true }, sessions: [], wishlist: [], stock: [], seq: { target: null, base: null, step: 0.5, days: [], updatedAt: null }, simRuns: [], analLogs: [] };
   pickId = null;
+  analDraft = null;
+  analRevealed.clear();
+  lbList = [];
+  closeAnalViewer();
+  closeCompare();
   swReset();
   recId = null;
   sub = "collection";
@@ -2990,6 +3477,7 @@ function pickThis(id){
 
 /* ---------------- global events ---------------- */
 document.addEventListener("click", async (e) => {
+  if (Date.now() < skipClickUntil) { skipClickUntil = 0; return; }
   const el = e.target.closest("[data-act]");
   if (!el) return;
   const act = el.getAttribute("data-act");
@@ -3092,6 +3580,69 @@ document.addEventListener("click", async (e) => {
       toast("사진을 지웠어");
       break;
     }
+    /* ---- v1.4 · 오늘의 애널기록 ---- */
+    case "anal-add": openAnalEditor(null); break;
+    case "anal-edit": openAnalEditor(id); break;
+    case "anal-save": await saveAnalLog(); break;
+    case "anal-del": await deleteAnalLog(id); break;
+    case "anal-pick": { const fi = $("#analFiles"); if (fi) { fi.value = ""; fi.click(); } break; }
+    case "anal-photo-del": {
+      const i = +el.getAttribute("data-idx");
+      if (!analDraft || isNaN(i) || !analDraft.photos[i]) break;
+      const p = analDraft.photos[i];
+      if (!p.isNew) analDraft.removed.push(p.key);
+      if (p.isNew && p.url) { try { URL.revokeObjectURL(p.url); } catch (er) {} }
+      analDraft.photos.splice(i, 1);
+      paintAnalPhotos();
+      break;
+    }
+    case "anal-rate": {
+      const n = +el.getAttribute("data-n");
+      analRating = (analRating === n) ? 0 : n;
+      $$("#aRateRow button").forEach(b => {
+        const on = +b.getAttribute("data-n") <= analRating;
+        b.classList.toggle("on", on);
+        const svg = b.querySelector("svg");
+        if (svg) svg.setAttribute("fill", on ? "currentColor" : "none");
+      });
+      break;
+    }
+    case "anal-pain": {
+      const v = el.getAttribute("data-val");
+      analPain = (analPain === v) ? "" : v;
+      $$("[data-act='anal-pain']").forEach(b => b.classList.toggle("on", b.getAttribute("data-val") === analPain));
+      break;
+    }
+    case "anal-tag": {
+      const v = el.getAttribute("data-val");
+      const i = analTags.indexOf(v);
+      if (i >= 0) analTags.splice(i, 1); else analTags.push(v);
+      el.classList.toggle("on", analTags.includes(v));
+      break;
+    }
+    case "anal-blur": toggleAnalBlur(); break;
+    case "anal-view": openAnalViewer(id, +el.getAttribute("data-n")); break;
+    case "anal-lb-close": closeAnalViewer(); break;
+    case "anal-lb-nav": navLightbox(+el.getAttribute("data-n")); break;
+    case "anal-compare": openAnalCompare(el.getAttribute("data-key") || ""); break;
+    case "anal-compare-log": {
+      const l = (state.analLogs || []).find(x => x.id === id);
+      if (!l || !l.photos || l.photos.length < 2) break;
+      showCompare(l.photos[0], l.photos[1]);
+      break;
+    }
+    case "cmp-pick": {
+      const k = el.getAttribute("data-key");
+      if (!k) break;
+      const i = cmpSel.indexOf(k);
+      if (i >= 0) cmpSel.splice(i, 1);
+      else { cmpSel.push(k); if (cmpSel.length > 2) cmpSel.shift(); }
+      paintComparePicker();
+      break;
+    }
+    case "cmp-go": if (cmpSel.length === 2) showCompare(cmpSel[0], cmpSel[1]); break;
+    case "cmp-swap": { const a = cmpA; cmpA = cmpB; cmpB = a; showCompare(cmpA, cmpB); break; }
+    case "cmp-close": closeCompare(); break;
     case "roll": doRoll(); break;
     case "complete": completeChallenge(); break;
     case "pick-this": pickThis(id); break;
@@ -3230,6 +3781,7 @@ document.addEventListener("click", async (e) => {
   }
 });
 document.addEventListener("input", (e) => {
+  if (e.target.id === "cmpRange") { setCmpPos(+e.target.value); return; }
   if (e.target.id === "simManual") {
     SIM.manual = num(e.target.value);
     if (!SIM.running) simRetarget();
@@ -3246,6 +3798,11 @@ document.addEventListener("input", (e) => {
   }
 });
 document.addEventListener("change", (e) => {
+  if (e.target.id === "aToy") {
+    const c = $("#aToyCustom");
+    if (c) c.classList.toggle("hidden", e.target.value !== "__custom");
+    return;
+  }
   if (e.target.id === "sortSel") { sortBy = e.target.value; renderTab(); }
   if (e.target.id === "sessToy") { sessToy = e.target.value; sessWarnPaint(); }
   if (e.target.id === "poseToySel") { poseToyId = e.target.value; renderTab(); }
@@ -3289,6 +3846,22 @@ $("#importFile").addEventListener("change", async (e) => {
   e.target.value = "";
   if (!f) return;
   await importData(f);
+});
+$("#analFiles").addEventListener("change", async (e) => {
+  const files = Array.from(e.target.files || []);
+  e.target.value = "";
+  if (!files.length || !analDraft) return;
+  const room = ANAL_MAX_PHOTOS - analDraft.photos.length;
+  if (room <= 0) { toast("사진은 최대 " + ANAL_MAX_PHOTOS + "장까지야"); return; }
+  const take = files.slice(0, room);
+  if (files.length > take.length) toast("사진은 최대 " + ANAL_MAX_PHOTOS + "장까지라 " + take.length + "장만 넣었어");
+  for (const f of take) {
+    try {
+      const blob = await resizeImage(f, 1200);
+      analDraft.photos.push({ key: "anal:" + uid(), blob: blob, url: URL.createObjectURL(blob), isNew: true });
+    } catch (err) { toast("사진을 읽을 수 없는 파일이 있어"); }
+  }
+  paintAnalPhotos();
 });
 $("#lockBtn").addEventListener("click", submitLock);
 $("#lockInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { if (lockMode === "setup" && !$("#lockInput2").classList.contains("hidden")) $("#lockInput2").focus(); else submitLock(); } });
